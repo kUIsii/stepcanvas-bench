@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>露生 DEWBORN — 一颗水滴的 18 秒旅程</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23173a46'/%3E%3Cpath d='M16 7C12 13 10 16 10 19a6 6 0 0012 0c0-3-2-6-6-12z' fill='%23f4f1ea'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="stage" aria-label="露生品牌影像《一颗水滴的 18 秒旅程》">
+    <canvas id="film"></canvas>
+    <div id="controls" class="controls" aria-label="影片播控">
+      <div class="controls-top">
+        <button id="playBtn" class="icon-btn play-btn" type="button" aria-label="播放或暂停">暂停</button>
+        <span id="timecode" class="timecode">00:00.00 / 00:18.00</span>
+        <div class="chapter-jumps" role="group" aria-label="分幕跳转">
+          <button type="button" data-jump="0">01 凝结</button>
+          <button type="button" data-jump="4.5">02 坠落</button>
+          <button type="button" data-jump="9">03 归海</button>
+          <button type="button" data-jump="13.5">04 落版</button>
+        </div>
+        <div class="spacer"></div>
+        <div class="speed-group" role="group" aria-label="播放倍速">
+          <button type="button" data-speed="0.5">0.5x</button>
+          <button type="button" data-speed="1" class="active">1x</button>
+          <button type="button" data-speed="1.5">1.5x</button>
+        </div>
+        <div class="aspect-group" role="group" aria-label="画幅切换">
+          <button type="button" data-aspect="16:9" class="active">16:9</button>
+          <button type="button" data-aspect="9:16">9:16</button>
+        </div>
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="静音开关">声音开</button>
+        <button id="collapseBtn" class="icon-btn collapse-btn" type="button" aria-label="收起播控条">收起</button>
+      </div>
+      <input id="scrubber" class="scrubber" type="range" min="0" max="18" step="0.001" value="0" aria-label="播放进度" />
+    </div>
+    <button id="expandBtn" class="expand-btn" type="button" aria-label="展开播控条" hidden>播控 ▾</button>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

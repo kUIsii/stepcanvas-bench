@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9e1d2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' fill='%23efe8da' stroke='%23b83227' stroke-width='2'/%3E%3Ctext x='7' y='24' font-size='23' fill='%23b83227'%3E%E5%88%83%3C/text%3E%3C/svg%3E">
+  <title>墨刃 · 一击决胜</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game" aria-label="墨刃，水墨武侠一击决胜游戏">
+    <canvas id="scene" aria-label="水墨庭院中的武者对决"></canvas>
+
+    <section id="title-screen" class="screen title-screen" aria-labelledby="game-title">
+      <header class="masthead">
+        <span class="brand-mark">刃</span>
+        <span>墨刃</span><span class="masthead-divider"></span><span class="masthead-en">INK BLADE</span>
+      </header>
+      <div class="title-copy">
+        <p class="eyebrow"><span></span> 宋风水墨 · 剑戟对决</p>
+        <div class="title-lockup">
+          <h1 id="game-title">墨<span>刃</span></h1>
+          <div class="title-side"><span class="seal">一<br>击</span><p>胜负<br>只在一念</p></div>
+        </div>
+        <div class="brush-rule"></div>
+        <p class="title-sub">看破招式，守住本心。<br>刀出无悔，一击定生死。</p>
+        <button id="start-button" class="primary-button" type="button"><span>开始对决</span><b>↗</b></button>
+        <p class="title-hint">三境试锋 <i>·</i> 键盘操作 <i>·</i> 建议横屏</p>
+      </div>
+      <div class="title-fighter-label"><span>浪客</span><i></i><small>静观其变</small></div>
+      <footer class="title-footer"><span>以静制动，以刃问道</span><span class="footer-controls">A D 移动　 J 斩　 K 居合　 SPACE 弹反</span><span>卷一 / 叁</span></footer>
+    </section>
+
+    <section id="hud" class="hud hidden" aria-label="对战状态">
+      <div class="hud-top">
+        <div class="fighter-status player-status">
+          <div class="status-heading"><span class="player-seal">客</span><div><h2>无名客</h2><p>THE WANDERER</p></div></div>
+          <div class="bar-block"><div class="bar-caption"><span>性命</span><span id="player-state-label">静</span></div><div class="health-track"><div id="player-health" class="health-fill"></div></div><div class="posture-track"><div id="player-posture" class="posture-fill"></div><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="chapter-mark"><span id="chapter-number">壹</span><div><p id="chapter-subtitle">竹影试锋</p><small>FIRST ENCOUNTER</small></div></div>
+        <div class="fighter-status enemy-status">
+          <div class="bar-block"><div class="bar-caption"><span id="enemy-state-label">观</span><span>架势</span></div><div class="health-track"><div id="enemy-health" class="health-fill enemy-health"></div></div><div class="posture-track enemy-posture-track"><div id="enemy-posture" class="posture-fill enemy-posture"></div><i></i><i></i><i></i></div></div>
+          <div class="status-heading"><div><h2 id="enemy-name">竹影 · 浪人</h2><p id="enemy-english">RONIN OF THE GROVE</p></div><span class="enemy-seal" id="enemy-seal">壹</span></div>
+        </div>
+      </div>
+      <div id="encounter-banner" class="encounter-banner"><span id="banner-index">壹</span><div><h2 id="banner-name">竹影 · 浪人</h2><p id="banner-motto">刀慢，心要更静。</p></div></div>
+      <div id="combat-callout" class="combat-callout"></div>
+      <div id="execution-prompt" class="execution-prompt"><span>斩</span><p>破绽已现 · 出刀处决</p></div>
+      <div class="hud-bottom"><div class="key-legend"><span><kbd>A</kbd><kbd>D</kbd> 移动</span><span><kbd>J</kbd> 轻斩</span><span><kbd>K</kbd> 居合</span><span><kbd>SPACE</kbd> 弹反</span><span><kbd>SHIFT</kbd> 瞬步</span></div><div class="mind-meter"><span>残心</span><div id="combo-pips"><i></i><i></i><i></i><i></i><i></i></div><b id="combo-count">无</b></div></div>
+    </section>
+
+    <button id="mute-button" class="mute-button" type="button" aria-label="静音" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"></path><path class="sound-wave" d="M16 8c2 2 2 6 0 8M19 5c4 4 4 10 0 14"></path><path class="mute-cross" d="m17 9 5 6m0-6-5 6"></path></svg><span>声</span></button>
+
+    <section id="result-screen" class="screen result-screen hidden" aria-live="polite">
+      <div class="result-scroll">
+        <div class="scroll-roller"></div>
+        <p id="result-eyebrow" class="eyebrow"><span></span> 此战已毕 <span></span></p>
+        <div id="result-seal" class="result-seal">败</div>
+        <h2 id="result-title">一念之差</h2>
+        <p id="result-description">刀未至，心先乱。再静一息。</p>
+        <div id="result-stats" class="result-stats hidden"><div><span>通关耗时</span><b id="stat-time">00:00</b></div><div><span>精准弹反</span><b id="stat-parries">0</b></div><div><span>最高连击</span><b id="stat-combo">0</b></div><div><span>无伤印记</span><b id="stat-flawless">无</b></div></div>
+        <button id="restart-button" class="primary-button" type="button"><span id="restart-label">再试此境</span><b>↗</b></button>
+        <p id="result-hint" class="title-hint">按 R 重整刀势</p>
+      </div>
+    </section>
+
+    <div id="orientation-note">横屏握刀，方显全貌</div>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

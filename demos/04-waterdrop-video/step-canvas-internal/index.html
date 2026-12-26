@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#142b34" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23173a46'/%3E%3Cpath d='M32 13C26 22 19 29 19 38a13 13 0 0 0 26 0c0-9-7-16-13-25Z' fill='none' stroke='%23eef4ec' stroke-width='2'/%3E%3C/svg%3E" />
+  <title>露生 DEWBORN — 一颗水滴的 18 秒旅程</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="app">
+    <section id="stage" data-aspect="16:9" aria-label="一颗水滴的十八秒旅程画布">
+      <canvas id="film"></canvas>
+    </section>
+
+    <header class="film-mark" aria-hidden="true">
+      <span class="film-mark__cn">露生</span>
+      <span class="film-mark__rule"></span>
+      <span class="film-mark__en">DEWBORN</span>
+    </header>
+
+    <section id="controls" class="controls" aria-label="影片控制台">
+      <div class="controls__timeline">
+        <input id="seek" class="seek" type="range" min="0" max="18" step="0.01" value="0" aria-label="影片进度" />
+        <div class="chapter-ticks" aria-hidden="true">
+          <i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i>
+        </div>
+      </div>
+
+      <div class="controls__row">
+        <div class="controls__group controls__group--left">
+          <button id="play" class="icon-button" type="button" aria-label="播放" title="播放 / 暂停（Space）">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zm5 0h3v14h-3z"/></svg>
+          </button>
+          <div class="timecode" aria-live="off"><span id="currentTime">00:00.00</span><span class="timecode__sep">/</span><span>00:18.00</span></div>
+        </div>
+
+        <nav class="chapters" aria-label="四幕跳转">
+          <button type="button" data-time="0"><span>01</span>凝结</button>
+          <button type="button" data-time="4.5"><span>02</span>坠落</button>
+          <button type="button" data-time="9"><span>03</span>归海</button>
+          <button type="button" data-time="13.5"><span>04</span>落版</button>
+        </nav>
+
+        <div class="controls__group controls__group--right">
+          <label class="speed" title="播放速度">
+            <span class="sr-only">播放速度</span>
+            <select id="speed" aria-label="播放速度">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+            </select>
+          </label>
+          <button id="aspect" class="text-button" type="button" title="切换画幅">16:9</button>
+          <button id="mute" class="icon-button" type="button" aria-label="静音" title="静音开关">
+            <svg class="icon-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5-1.5a6 6 0 0 1 0 9M19 5a10 10 0 0 1 0 14"/></svg>
+            <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm13 0 5 6m0-6-5 6"/></svg>
+          </button>
+          <button id="collapse" class="icon-button" type="button" aria-label="收起控制台" title="收起控制台">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <button id="showControls" class="show-controls" type="button" aria-label="显示控制台" title="显示控制台">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+      <span>控制台</span>
+    </button>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

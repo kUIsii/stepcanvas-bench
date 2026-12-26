@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>墨刃 · 一击决胜</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='7' fill='%23b83227'/%3E%3Cpath d='M18 17c12 3 22 12 28 29-11-10-19-16-28-21z' fill='%23f6f0e4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- 毛笔边缘滤镜（内联 SVG，无外部依赖） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="brush-rough" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035 0.06" numOctaves="2" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5.5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="seal-rough" x="-12%" y="-12%" width="124%" height="124%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="app">
+    <canvas id="stage" aria-label="墨刃 · 一击决胜 游戏画面"></canvas>
+
+    <!-- 克制的静音开关 -->
+    <button id="mute-btn" class="mute-btn" type="button" aria-label="切换声音" aria-pressed="false" title="静音 (M)">
+      <span class="mute-icon">音</span>
+    </button>
+
+    <!-- 标题页 -->
+    <section id="title-screen" class="title-screen" aria-label="标题页">
+      <div class="title-topline">
+        <span class="topline-mark"></span>
+        <span>宋明淡彩 · 一击决胜</span>
+      </div>
+      <h1 class="title-logo" aria-label="墨刃">
+        <span class="logo-char">墨</span><span class="logo-char logo-char-2">刃</span>
+        <span class="title-seal" aria-hidden="true">一击<br>决胜</span>
+      </h1>
+      <div class="title-rule" aria-hidden="true"></div>
+      <p class="title-sub">刀出无声，叶落知秋</p>
+      <p class="title-desc">三关三客，皆在一念之间。<br>弹反、破势、处决——一击，即决胜负。</p>
+      <div class="title-actions">
+        <button id="start-btn" class="brush-btn" type="button">开始对决</button>
+        <span class="title-enter-hint">ENTER</span>
+      </div>
+      <div class="title-keys">
+        <span><kbd>A</kbd><kbd>D</kbd> 移步</span>
+        <i>·</i>
+        <span><kbd>J</kbd> 轻斩</span>
+        <i>·</i>
+        <span><kbd>K</kbd> 重斩 / 蓄势</span>
+        <i>·</i>
+        <span><kbd>L</kbd> / <kbd>空格</kbd> 弹反</span>
+        <i>·</i>
+        <span><kbd>Shift</kbd> 瞬步</span>
+      </div>
+      <div class="title-credit">墨落成刃 · 宣纸庭院</div>
+    </section>
+
+    <!-- 对战 HUD -->
+    <header id="hud" class="hud hidden" aria-label="对战状态">
+      <div class="hud-side hud-left" id="player-side">
+        <div class="hud-id">
+          <span class="seal-mini" id="player-seal">墨</span>
+          <span class="hud-name" id="player-name">墨客</span>
+          <span class="hud-state" id="player-state"></span>
+        </div>
+        <div class="posture-track"><div class="posture-fill" id="player-posture"></div></div>
+        <div class="vital-row">
+          <div class="vital-track"><div class="vital-fill" id="player-health"></div></div>
+          <div class="stamina-track"><div class="stamina-fill" id="player-stamina"></div></div>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="hud-level" id="hud-level">第一关 · 竹影</div>
+        <div class="hud-dots" id="hud-dots"><i class="current"></i><i></i><i></i></div>
+        <div id="combo" class="combo hidden">心眼 <b>× 0</b></div>
+      </div>
+      <div class="hud-side hud-right" id="enemy-side">
+        <div class="hud-id">
+          <span class="hud-state" id="enemy-state"></span>
+          <span class="hud-name" id="enemy-name">竹影 · 浪人</span>
+          <span class="seal-mini seal-enemy" id="enemy-seal">浪</span>
+        </div>
+        <div class="posture-track"><div class="posture-fill" id="enemy-posture"></div></div>
+        <div class="vital-row">
+          <div class="vital-track"><div class="vital-fill" id="enemy-health"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <div id="feedback-layer" class="feedback-layer" aria-live="polite"></div>
+
+    <!-- 开场印章对峙字幕 -->
+    <div id="intro-card" class="intro-card hidden">
+      <div class="intro-wash"></div>
+      <div class="intro-inner">
+        <div class="intro-seal" id="intro-seal">壹</div>
+        <div class="intro-copy">
+          <div class="intro-kicker" id="intro-kicker">第一关 · 竹影</div>
+          <div class="intro-title" id="intro-title">竹影 · 浪人</div>
+          <div class="intro-quote" id="intro-quote">刀出无声，叶落知秋。</div>
+          <div class="intro-guide" id="intro-guide"></div>
+        </div>
+      </div>
+      <div class="intro-skip">按任意键 · 入局</div>
+    </div>
+
+    <!-- 破关字幕 -->
+    <div id="clear-card" class="clear-card hidden">
+      <div class="clear-wash"></div>
+      <div class="clear-inner">
+        <div class="clear-seal" id="clear-seal">破</div>
+        <div class="clear-kicker" id="clear-kicker">第一关 · 竹影</div>
+        <div class="clear-title" id="clear-title">竹影已定</div>
+        <div class="clear-sub" id="clear-sub">墨落无声，且赴下一峰。</div>
+      </div>
+    </div>
+
+    <!-- 败北 -->
+    <div id="defeat-card" class="defeat-card hidden" role="dialog" aria-modal="true" aria-label="败北">
+      <div class="overlay-wash"></div>
+      <div class="defeat-inner">
+        <div class="defeat-seal">败</div>
+        <div class="defeat-kicker" id="defeat-kicker">第一关 · 竹影 · 浪人</div>
+        <h2 class="defeat-title">刀折于此</h2>
+        <p class="defeat-quote" id="defeat-quote">胜负乃兵家常事。整束衣冠，再战一回。</p>
+        <div class="overlay-actions">
+          <button id="retry-btn" class="brush-btn small" type="button">再战此关 <span>R</span></button>
+          <button id="defeat-title-btn" class="text-btn" type="button">返回标题</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 通关卷轴 -->
+    <div id="ending" class="ending hidden" role="dialog" aria-modal="true" aria-label="通关卷轴">
+      <div class="ending-backdrop"></div>
+      <div class="scroll">
+        <div class="scroll-rod top"><i></i><i></i></div>
+        <div class="scroll-paper">
+          <div class="scroll-head">
+            <div class="scroll-kicker">墨刃 · 三关尽破</div>
+            <div class="scroll-title">通关卷轴</div>
+            <div class="scroll-sub">孤峰雪落，刃归其鞘</div>
+          </div>
+          <div class="scroll-seals" id="scroll-seals"></div>
+          <div class="scroll-divider"></div>
+          <div class="scroll-stats" id="scroll-stats"></div>
+          <div class="scroll-foot">
+            <div class="scroll-quote">墨落无声，刃归其鞘。</div>
+            <div class="overlay-actions">
+              <button id="replay-btn" class="brush-btn small" type="button">再战三关</button>
+              <button id="ending-title-btn" class="text-btn" type="button">返回标题</button>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-rod bottom"><i></i><i></i></div>
+      </div>
+    </div>
+
+    <!-- 底部极淡键位提示 -->
+    <div id="key-hint" class="key-hint hidden">A / D 移步 · J 轻斩 · K 重斩 · L / 空格 弹反 · Shift 瞬步</div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

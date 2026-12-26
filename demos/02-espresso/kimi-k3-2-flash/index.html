@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E61 双锅炉意式咖啡机 · 三维交互拆解展厅</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23332419'/%3E%3Ccircle cx='16' cy='13' r='7' fill='%23d9ac57'/%3E%3Crect x='10' y='21' width='12' height='5' rx='2' fill='%23f4efe7'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../../shared/three/build/three.module.js",
+        "three/addons/": "../../../shared/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage" aria-label="意式咖啡机三维展厅"></div>
+
+  <!-- 顶部品牌铭牌 -->
+  <header class="brand-header">
+    <div class="brand-overline">
+      <span class="tricolore"><i></i><i></i><i></i></span>
+      <span>OFFICINA MILANO · DAL 1961</span>
+    </div>
+    <h1>E61 双锅炉意式咖啡机</h1>
+    <div class="brand-sub">三维交互拆解展厅 <span>·</span> Doppia Caldaia</div>
+    <div class="status-pill" id="status-pill">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">恒温待机 · 93.5°C</span>
+    </div>
+  </header>
+
+  <!-- 左侧主控面板 -->
+  <aside class="control-panel glass-card" id="control-panel">
+    <div class="panel-head">
+      <span class="panel-title">控制台</span>
+      <button class="collapse-btn" id="btn-collapse" title="收起 / 展开面板" aria-label="收起或展开控制面板">
+        <svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="panel-body" id="panel-body">
+      <section class="control-section">
+        <div class="section-label">结构拆解 <span class="label-en">EXPLODED VIEW</span></div>
+        <div class="row-2">
+          <button class="btn btn-primary" id="btn-explode">一键拆解</button>
+          <button class="btn btn-ghost" id="btn-labels" aria-pressed="false">零件标注</button>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" id="explode-slider" min="0" max="100" step="1" value="0" aria-label="拆解程度" />
+          <div class="slider-meta">
+            <span>0%</span>
+            <strong id="explode-value">0%</strong>
+            <span>100%</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <div class="section-label">外观配色 <span class="label-en">FINISH</span></div>
+        <div class="skin-grid" id="skin-grid">
+          <button class="skin-btn active" data-skin="silver" title="拉丝银 × 胡桃木">
+            <span class="swatch swatch-silver"></span><span class="skin-name">拉丝银</span>
+          </button>
+          <button class="skin-btn" data-skin="black" title="哑光黑 × 黄铜">
+            <span class="swatch swatch-black"></span><span class="skin-name">哑光黑</span>
+          </button>
+          <button class="skin-btn" data-skin="cream" title="奶油白 × 深橡木">
+            <span class="swatch swatch-cream"></span><span class="skin-name">奶油白</span>
+          </button>
+          <button class="skin-btn" data-skin="green" title="复古绿 × 胡桃木">
+            <span class="swatch swatch-green"></span><span class="skin-name">复古绿</span>
+          </button>
+        </div>
+        <div class="skin-caption" id="skin-caption">拉丝不锈钢 × 北美黑胡桃木</div>
+      </section>
+
+      <section class="control-section">
+        <div class="section-label">模拟萃取 <span class="label-en">EXTRACTION</span></div>
+        <div class="row-2">
+          <button class="btn btn-brew" id="btn-brew">
+            <span class="brew-dot"></span><span id="brew-btn-text">开始萃取</span>
+          </button>
+          <button class="btn btn-ghost" id="btn-steam" aria-pressed="false">蒸汽水雾</button>
+        </div>
+        <div class="brew-readout" id="brew-readout">
+          <div><span>冲煮压力</span><strong id="readout-bar">0.0 <small>BAR</small></strong></div>
+          <div><span>萃取计时</span><strong id="readout-time">00.0 <small>s</small></strong></div>
+        </div>
+        <p class="micro-hint">可直接点击机头拨杆或木旋钮</p>
+      </section>
+    </div>
+  </aside>
+
+  <!-- 底部预设机位 -->
+  <nav class="camera-bar glass-card" aria-label="预设机位">
+    <button class="cam-btn active" data-cam="main">整机 3/4</button>
+    <button class="cam-btn" data-cam="group">冲煮头特写</button>
+    <button class="cam-btn" data-cam="gauge">压力表</button>
+    <button class="cam-btn" data-cam="explode">拆解全景</button>
+    <button class="cam-btn" data-cam="top">俯视温杯区</button>
+  </nav>
+  <div class="orbit-hint">左键旋转 · 滚轮缩放 · 右键平移 · 点击零件看详情</div>
+
+  <!-- 零件说明卡 -->
+  <aside class="part-card glass-card hidden" id="part-card" aria-live="polite">
+    <button class="part-close" id="part-close" aria-label="关闭零件说明">×</button>
+    <div class="part-tag" id="part-tag">核心部件 · 01</div>
+    <h2 id="part-name">E61 冲煮头总成</h2>
+    <div class="part-sub" id="part-sub">GROUP HEAD ASSEMBLY</div>
+    <div class="part-rows">
+      <div class="part-row">
+        <span class="part-key">材质</span>
+        <p id="part-material">—</p>
+      </div>
+      <div class="part-row">
+        <span class="part-key">功用</span>
+        <p id="part-function">—</p>
+      </div>
+      <div class="part-row">
+        <span class="part-key">工艺</span>
+        <p id="part-craft">—</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 3D 投影标注点容器 -->
+  <div id="labels-layer" aria-hidden="false"></div>
+
+  <!-- 加载遮罩 -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <div class="loader-text">正在打磨金属与木纹…</div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ead9b8" />
+    <meta name="description" content="一座可以听话、转动与翻阅的黑胶爵士博物馆。四个年代，四套程序化爵士引擎。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2329241d'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23d6a64b' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23d6a64b'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23ead9b8'/%3E%3C/svg%3E" />
+    <title>黑胶与爵士简史 · 可交互听觉博物馆</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-era="swing">
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <header id="site-header" class="site-header">
+      <a class="brand" href="#hero" aria-label="返回首屏">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span class="brand-type">THE LISTENING ROOM<small>黑胶与爵士简史 · VOL. 03</small></span>
+      </a>
+      <nav class="era-nav" aria-label="年代章节导航">
+        <button type="button" data-era-nav="swing" class="is-active" aria-current="true"><span>01</span>摇摆</button>
+        <button type="button" data-era-nav="bebop"><span>02</span>比波普</button>
+        <button type="button" data-era-nav="cool"><span>03</span>冷爵士</button>
+        <button type="button" data-era-nav="fusion"><span>04</span>融合</button>
+      </nav>
+      <button id="sound-status" class="sound-status" type="button" aria-label="解锁声音">
+        <span class="status-dot"></span><span id="sound-status-text">声音未解锁</span>
+      </button>
+    </header>
+
+    <main>
+      <section id="hero" class="hero" data-era-section="swing" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span>VOL. 03</span> AN INTERACTIVE JAZZ HISTORY</p>
+            <h1 id="hero-title"><span>黑胶与</span><em>爵士简史</em></h1>
+            <p class="hero-deck">一座可以听话、转动与翻阅的听觉博物馆。<br />从舞厅铜管到电气夜色，放下唱针，让四个年代依次发生。</p>
+            <div class="hero-actions">
+              <button id="hero-play" class="primary-button" type="button">
+                <span class="play-icon" aria-hidden="true"></span><span class="button-label">放下唱针</span>
+              </button>
+              <a class="text-link" href="#story"><span>翻阅四个年代</span><i aria-hidden="true">↓</i></a>
+            </div>
+            <p class="listening-note"><span>♪</span> 建议佩戴耳机 · 全部声音由浏览器实时合成</p>
+          </div>
+
+          <div class="hero-player" aria-label="可交互黑胶唱机">
+            <div class="player-kicker">
+              <span id="current-era-number">01</span>
+              <span id="current-era-en">SWING</span>
+              <span class="player-state"><i></i><b id="player-state-text">READY</b></span>
+            </div>
+
+            <div class="turntable-wrap">
+              <svg id="turntable" class="turntable" viewBox="0 0 760 500" role="img" aria-label="黑胶唱机。点击唱片切换曲目，拖动唱臂选择音轨。">
+                <defs>
+                  <linearGradient id="deck-gradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#4b4134" />
+                    <stop offset="0.48" stop-color="#302a23" />
+                    <stop offset="1" stop-color="#1d1b18" />
+                  </linearGradient>
+                  <linearGradient id="platter-gradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#a69a83" />
+                    <stop offset="0.45" stop-color="#5d564a" />
+                    <stop offset="1" stop-color="#b0a48c" />
+                  </linearGradient>
+                  <radialGradient id="vinyl-gradient" cx="42%" cy="38%" r="70%">
+                    <stop offset="0" stop-color="#302e2a" />
+                    <stop offset="0.55" stop-color="#171715" />
+                    <stop offset="1" stop-color="#090a09" />
+                  </radialGradient>
+                  <linearGradient id="record-sheen" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fff" stop-opacity="0" />
+                    <stop offset="0.52" stop-color="#fff" stop-opacity="0.22" />
+                    <stop offset="0.7" stop-color="#fff" stop-opacity="0.02" />
+                    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="arm-gradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#e1d4b8" />
+                    <stop offset="0.45" stop-color="#8e826c" />
+                    <stop offset="1" stop-color="#d8c9a9" />
+                  </linearGradient>
+                  <filter id="deck-shadow" x="-20%" y="-20%" width="140%" height="160%">
+                    <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1c1710" flood-opacity="0.28" />
+                  </filter>
+                  <filter id="label-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.3" />
+                  </filter>
+                  <clipPath id="label-clip"><circle cx="315" cy="252" r="73" /></clipPath>
+                </defs>
+
+                <rect x="15" y="20" width="730" height="458" rx="17" fill="url(#deck-gradient)" filter="url(#deck-shadow)" />
+                <rect x="24" y="29" width="712" height="440" rx="12" fill="none" stroke="#b8a889" stroke-opacity="0.18" />
+                <g fill="#a99a7f" opacity="0.62">
+                  <circle cx="38" cy="43" r="3" /><circle cx="722" cy="43" r="3" />
+                  <circle cx="38" cy="455" r="3" /><circle cx="722" cy="455" r="3" />
+                </g>
+
+                <circle cx="315" cy="252" r="211" fill="#151512" stroke="#766b58" stroke-width="2" />
+                <circle cx="315" cy="252" r="203" fill="url(#platter-gradient)" />
+                <circle cx="315" cy="252" r="198" fill="#24231f" />
+
+                <g id="record-rotor">
+                  <circle cx="315" cy="252" r="193" fill="url(#vinyl-gradient)" stroke="#3a3832" stroke-width="1" />
+                  <g fill="none" stroke="#8a8375" stroke-opacity="0.22" stroke-width="0.7">
+                    <circle cx="315" cy="252" r="184" /><circle cx="315" cy="252" r="177" />
+                    <circle cx="315" cy="252" r="170" /><circle cx="315" cy="252" r="163" />
+                    <circle cx="315" cy="252" r="156" /><circle cx="315" cy="252" r="149" />
+                    <circle cx="315" cy="252" r="142" /><circle cx="315" cy="252" r="135" />
+                    <circle cx="315" cy="252" r="128" /><circle cx="315" cy="252" r="121" />
+                    <circle cx="315" cy="252" r="114" /><circle cx="315" cy="252" r="107" />
+                    <circle cx="315" cy="252" r="100" /><circle cx="315" cy="252" r="93" />
+                    <circle cx="315" cy="252" r="86" />
+                  </g>
+                  <path d="M315 252 L315 66 A186 186 0 0 1 391 79" fill="none" stroke="#c8bfae" stroke-opacity="0.2" stroke-width="1.2" />
+                  <path d="M315 252 L502 260 A187 187 0 0 1 489 326" fill="none" stroke="#c8bfae" stroke-opacity="0.13" stroke-width="1" />
+
+                  <g id="record-label" data-era="swing">
+                    <circle cx="315" cy="254" r="79" fill="#000" opacity="0.24" />
+                    <circle cx="315" cy="252" r="78" fill="var(--label-fill, #d6a64b)" />
+                    <circle cx="315" cy="252" r="71" fill="none" stroke="var(--label-ink, #251c15)" stroke-opacity="0.55" stroke-width="0.8" />
+                    <g clip-path="url(#label-clip)" fill="none" stroke="var(--label-ink, #251c15)" stroke-width="1" opacity="0.5">
+                      <g class="label-pattern label-pattern-swing">
+                        <circle cx="260" cy="207" r="42" /><circle cx="260" cy="207" r="28" />
+                        <path d="M235 288 H395 M235 296 H370" />
+                      </g>
+                      <g class="label-pattern label-pattern-bebop">
+                        <path d="M232 210 L350 294 M244 192 L374 282 M226 230 L319 296" />
+                        <circle cx="357" cy="210" r="23" />
+                      </g>
+                      <g class="label-pattern label-pattern-cool">
+                        <path d="M224 285 C270 250 287 278 319 249 S373 226 407 249" />
+                        <path d="M224 296 C270 261 287 289 319 260 S373 237 407 260" />
+                        <circle cx="280" cy="213" r="18" />
+                      </g>
+                      <g class="label-pattern label-pattern-fusion">
+                        <path d="M226 218 L268 218 L286 285 L331 285 L349 218 L399 218" />
+                        <path d="M226 228 H399 M241 198 V306 M390 198 V306" />
+                      </g>
+                    </g>
+                    <circle cx="315" cy="252" r="62" fill="var(--label-fill, #d6a64b)" fill-opacity="0.9" />
+                    <text x="315" y="218" text-anchor="middle" fill="var(--label-ink, #251c15)" font-family="Georgia, 'Times New Roman', serif" font-size="10" letter-spacing="2">THE LISTENING ROOM</text>
+                    <text id="label-title" x="315" y="243" text-anchor="middle" fill="var(--label-ink, #251c15)" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="700" letter-spacing="1">SWING</text>
+                    <text id="label-subtitle" x="315" y="262" text-anchor="middle" fill="var(--label-ink, #251c15)" font-family="'SFMono-Regular', Consolas, monospace" font-size="7.5" letter-spacing="0.8">Brass Avenue</text>
+                    <text id="label-meta" x="315" y="279" text-anchor="middle" fill="var(--label-ink, #251c15)" font-family="'SFMono-Regular', Consolas, monospace" font-size="5.6" letter-spacing="0.45">1932 · B♭ · MEDIUM SWING</text>
+                    <text id="label-track" x="315" y="293" text-anchor="middle" fill="var(--label-ink, #251c15)" font-family="'SFMono-Regular', Consolas, monospace" font-size="7" letter-spacing="1.5">01.01</text>
+                    <circle cx="315" cy="252" r="4.2" fill="#e8ddc7" stroke="#2b261e" stroke-width="1" />
+                  </g>
+                </g>
+
+                <circle id="record-hitarea" cx="315" cy="252" r="193" fill="transparent" style="cursor:pointer" />
+                <path d="M315 252 L315 60 A192 192 0 0 1 426 90 Z" fill="url(#record-sheen)" opacity="0.32" pointer-events="none" />
+                <path d="M315 252 L505 252 A190 190 0 0 1 490 331 Z" fill="url(#record-sheen)" opacity="0.13" pointer-events="none" />
+
+                <g id="tonearm" tabindex="0" role="button" aria-label="唱臂。点击播放或暂停，拖动选择音轨，方向键切歌。">
+                  <circle cx="641" cy="101" r="34" fill="#181815" stroke="#766b58" stroke-width="2" />
+                  <circle cx="641" cy="101" r="25" fill="url(#platter-gradient)" />
+                  <circle cx="641" cy="101" r="9" fill="#28241e" stroke="#b5a78b" />
+                  <rect x="631" y="59" width="21" height="37" rx="5" fill="#25221d" stroke="#7f735f" transform="rotate(-18 641 101)" />
+                  <path d="M641 101 C623 148 590 220 522 309" fill="none" stroke="#151512" stroke-opacity="0.5" stroke-width="14" stroke-linecap="round" transform="translate(2 4)" />
+                  <path d="M641 101 C623 148 590 220 522 309" fill="none" stroke="url(#arm-gradient)" stroke-width="9" stroke-linecap="round" />
+                  <path d="M641 101 C623 148 590 220 522 309" fill="none" stroke="#f2e7d2" stroke-opacity="0.48" stroke-width="2" stroke-linecap="round" />
+                  <g transform="translate(522 309) rotate(-39)">
+                    <rect x="-22" y="-9" width="44" height="22" rx="4" fill="#25221d" stroke="#a39478" />
+                    <rect x="-16" y="-6" width="32" height="7" rx="1" fill="#8c3c32" />
+                    <path d="M5 11 L10 27" stroke="#d9ccb2" stroke-width="2" />
+                    <circle cx="10" cy="28" r="2.4" fill="#d9ccb2" />
+                  </g>
+                  <circle cx="676" cy="139" r="5" fill="#171713" stroke="#a99a7f" />
+                  <path d="M676 139 L676 170" stroke="#a99a7f" stroke-width="2" />
+                </g>
+
+                <g font-family="'SFMono-Regular', Consolas, monospace" fill="#b9aa8f">
+                  <text x="48" y="442" font-size="8" letter-spacing="2.4">PRECISION BELT DRIVE</text>
+                  <text x="657" y="421" font-size="8" letter-spacing="1.4">33⅓</text>
+                  <text x="704" y="421" font-size="8" letter-spacing="1.4">45</text>
+                  <circle cx="674" cy="404" r="8" fill="none" stroke="#8e8068" />
+                  <circle cx="716" cy="404" r="8" fill="none" stroke="#8e8068" />
+                  <text x="653" y="451" font-size="7" letter-spacing="1.6">STEREO</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="transport">
+              <button id="play-toggle" class="transport-play" type="button" aria-label="播放">
+                <span class="play-icon" aria-hidden="true"></span>
+              </button>
+              <div class="track-info">
+                <span id="track-counter">TRACK 01 / 03</span>
+                <strong id="track-title">Brass Avenue</strong>
+              </div>
+              <div class="speed-switch" role="group" aria-label="唱片转速">
+                <button type="button" data-rpm="33.333333" class="is-active" aria-pressed="true">33⅓</button>
+                <button type="button" data-rpm="45" aria-pressed="false">45</button>
+              </div>
+            </div>
+
+            <div class="audio-console">
+              <div class="scope-head"><span>LIVE SIGNAL</span><span id="signal-status">WAITING FOR NEEDLE</span></div>
+              <canvas id="visualizer" class="visualizer" aria-label="实时音频示波器"></canvas>
+              <div class="console-controls">
+                <label class="volume-control" for="volume">
+                  <span>VOL</span>
+                  <input id="volume" type="range" min="0" max="100" value="72" />
+                  <output id="volume-value" for="volume">72</output>
+                </label>
+                <button id="vinyl-toggle" class="console-toggle is-on" type="button" aria-pressed="true"><i></i>黑胶底噪</button>
+                <button id="mute-toggle" class="console-toggle" type="button" aria-pressed="false"><i></i>静音</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-footer">
+          <span> FOUR ERAS · ONE CONTINUOUS GROOVE</span>
+          <a href="#story" class="scroll-cue"><i></i>SCROLL TO LISTEN</a>
+          <span>1920 — 1979</span>
+        </div>
+      </section>
+
+      <section id="story" class="story" aria-labelledby="story-title">
+        <div class="story-intro">
+          <p class="eyebrow"><span>THE LONG PLAY</span> A SHORT HISTORY IN FOUR CHAPTERS</p>
+          <h2 id="story-title">唱片转得比历史慢，<br /><em>但每一圈都留下声音。</em></h2>
+          <p>沿着年表往下走。每一章都可以直接播放，也可以点开人物与和弦，看看声音背后的做法。</p>
+        </div>
+
+        <div class="timeline-shell">
+          <aside class="timeline" aria-label="年表">
+            <div class="timeline-rail"><i></i></div>
+            <button type="button" data-era-nav="swing"><span>01</span><b>1920s—30s</b><small>SWING</small></button>
+            <button type="button" data-era-nav="bebop"><span>02</span><b>1940s</b><small>BEBOP</small></button>
+            <button type="button" data-era-nav="cool"><span>03</span><b>1950s—60s</b><small>COOL / MODAL</small></button>
+            <button type="button" data-era-nav="fusion"><span>04</span><b>1970s</b><small>FUSION</small></button>
+          </aside>
+          <div id="era-stack" class="era-stack"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <span class="footer-mark">LR</span>
+        <p>声音是实时合成的章节习作，并非原曲录音。<br />设计上向旧唱片封套、铜版纸与瑞士编辑排版致意。</p>
+      </div>
+      <p class="footer-meta">NO EXTERNAL AUDIO · WEB AUDIO ENGINE<br />© THE LISTENING ROOM / VOL. 03</p>
+    </footer>
+
+    <div id="mini-player" class="mini-player" aria-hidden="true">
+      <div class="mini-record" aria-hidden="true"><i></i></div>
+      <div class="mini-meta"><span id="mini-era">01 · SWING</span><strong id="mini-title">Brass Avenue</strong></div>
+      <div class="mini-controls">
+        <button id="mini-prev" type="button" aria-label="上一首">←</button>
+        <button id="mini-play" class="mini-play" type="button" aria-label="播放"><span class="play-icon" aria-hidden="true"></span></button>
+        <button id="mini-next" type="button" aria-label="下一首">→</button>
+      </div>
+      <button id="mini-mute" class="mini-mute" type="button" aria-label="静音">MUTE</button>
+    </div>
+
+    <dialog id="archive-dialog" class="archive-dialog" aria-labelledby="archive-title">
+      <button id="archive-close" class="archive-close" type="button" aria-label="关闭">×</button>
+      <p id="archive-kicker" class="eyebrow">ARCHIVE NOTE</p>
+      <h2 id="archive-title">人物小档案</h2>
+      <p id="archive-body" class="archive-body"></p>
+      <span id="archive-tag" class="archive-tag"></span>
+    </dialog>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

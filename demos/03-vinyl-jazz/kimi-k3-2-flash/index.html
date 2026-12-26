@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黑胶与爵士简史 · 可交互听觉博物馆</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23171613'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23c73a2b'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23f2e8d5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme-section="hero">
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- 顶部博物馆导览栏 -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#listening-room" class="brand-mark" data-scroll-target="#listening-room" aria-label="回到首屏唱机厅">
+        <span class="brand-disc" aria-hidden="true"></span>
+        <span class="brand-text">GROOVE ARCHIVE <em>听觉博物馆</em></span>
+      </a>
+      <nav class="chapter-nav" aria-label="年代直达导航">
+        <button type="button" class="chapter-nav-btn is-active" data-theme-key="hero" data-scroll-target="#listening-room">
+          <span class="mono">00</span><span class="nav-label">唱机厅</span>
+        </button>
+        <button type="button" class="chapter-nav-btn" data-theme-key="swing" data-scroll-target="#era-swing">
+          <span class="mono">01</span><span class="nav-label">摇摆</span>
+        </button>
+        <button type="button" class="chapter-nav-btn" data-theme-key="bebop" data-scroll-target="#era-bebop">
+          <span class="mono">02</span><span class="nav-label">比波普</span>
+        </button>
+        <button type="button" class="chapter-nav-btn" data-theme-key="cool" data-scroll-target="#era-cool">
+          <span class="mono">03</span><span class="nav-label">冷爵士</span>
+        </button>
+        <button type="button" class="chapter-nav-btn" data-theme-key="fusion" data-scroll-target="#era-fusion">
+          <span class="mono">04</span><span class="nav-label">融合</span>
+        </button>
+      </nav>
+      <div class="header-status">
+        <span class="status-lamp" id="header-lamp" aria-hidden="true"></span>
+        <span class="mono" id="header-status-text">READY · 待落针</span>
+      </div>
+    </div>
+    <div class="scroll-progress"><div class="scroll-progress-fill" id="scroll-progress-fill"></div></div>
+  </header>
+
+  <main>
+    <!-- 00 首屏：黑胶唱机厅 -->
+    <section class="hero-section" id="listening-room" data-theme-section="hero">
+      <div class="hero-grid">
+        <div class="hero-editorial">
+          <div class="eyebrow-row mono">
+            <span>MUSÉE DU GROOVE · EST. 1925</span>
+            <span class="eyebrow-sep">/</span>
+            <span>ANALOG SOUND ARCHIVE</span>
+          </div>
+          <h1 class="hero-title">黑胶与<br />爵士简史<span class="title-dot">.</span></h1>
+          <p class="hero-subtitle-serif"><em>Vinyl &amp; Jazz</em> — four eras on one turntable.</p>
+          <p class="hero-lead">
+            一张会呼吸的黑胶唱片，一座可以听的艺术馆。把唱针落在不同音轨圈，或从封套墙抽出一张新碟——从哈莱姆的铜管切分，到 52 街的比波普狂飙、Kind of Blue 的调式留白，直至 70 年代的电钢琴电流。
+          </p>
+
+          <div class="sleeve-wall-block">
+            <div class="block-label-row">
+              <span class="block-label">封套切碟架 · 点击封套直接换片播放</span>
+              <span class="mono block-label-code">CATALOGUE A–D</span>
+            </div>
+            <div class="sleeve-wall" id="sleeve-wall" role="list" aria-label="四张年代唱片封套"></div>
+          </div>
+
+          <div class="hero-quick-actions">
+            <button type="button" class="btn-primary" id="hero-play-btn">
+              <span class="btn-play-icon" aria-hidden="true"></span>
+              <span id="hero-play-label">落针试听 · 开启声音</span>
+            </button>
+            <button type="button" class="btn-ghost-dark" data-scroll-target="#era-swing">
+              进入年代展厅 ↓
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-deck-area">
+          <div class="deck-frame">
+            <div class="deck-topbar">
+              <div class="deck-now">
+                <span class="deck-code mono" id="deck-code">BN—1529</span>
+                <strong class="deck-era-title" id="deck-era-title">1935 · 摇摆时代</strong>
+                <span class="deck-track-name" id="deck-track-name">Cotton Club 铜管齐奏</span>
+              </div>
+              <div class="deck-live-badge mono" id="deck-live-badge">
+                <span class="live-dot"></span><span id="deck-badge-text">SPINNING 33⅓</span>
+              </div>
+            </div>
+
+            <div class="turntable-stage">
+              <svg id="turntable-svg" class="turntable-svg" role="img" aria-label="可交互黑胶唱机：拖拽唱臂或点击音轨圈落针，点击旋钮播放暂停"></svg>
+            </div>
+
+            <div class="deck-transport">
+              <div class="transport-row-main">
+                <button type="button" class="transport-play" id="deck-play-btn" aria-label="播放或暂停">
+                  <span id="deck-play-icon" class="icon-pause"></span>
+                  <span id="deck-play-text">暂停 / 播放</span>
+                </button>
+                <div class="track-selector" role="group" aria-label="选择唱片音轨">
+                  <span class="track-label mono">TRACK</span>
+                  <button type="button" class="track-btn is-active" data-track="0" title="A1 音轨">A1</button>
+                  <button type="button" class="track-btn" data-track="1" title="A2 音轨">A2</button>
+                  <button type="button" class="track-btn" data-track="2" title="A3 音轨">A3</button>
+                  <button type="button" class="track-btn" data-track="3" title="A4 音轨">A4</button>
+                </div>
+                <div class="rpm-selector" role="group" aria-label="黑胶转速">
+                  <span class="track-label mono">RPM</span>
+                  <button type="button" class="rpm-btn is-active" data-rpm="33.3333">33⅓</button>
+                  <button type="button" class="rpm-btn" data-rpm="45">45</button>
+                </div>
+              </div>
+              <div class="transport-meter">
+                <div class="visualizer-wrap">
+                  <canvas id="audio-visualizer" aria-label="实时音频波形与频谱"></canvas>
+                </div>
+                <button type="button" class="meter-mode-btn mono" id="viz-mode-btn" title="切换示波器/频谱">WAV / FFT</button>
+              </div>
+              <div class="audio-controls-row">
+                <label class="volume-control" for="volume-slider">
+                  <span class="mono">VOL</span>
+                  <input type="range" id="volume-slider" min="0" max="100" value="78" aria-label="主音量" />
+                  <span class="mono vol-value" id="volume-value">78</span>
+                </label>
+                <button type="button" class="toggle-pill is-on" id="crackle-toggle" aria-pressed="true">
+                  黑胶底噪 <span class="mono pill-state">ON</span>
+                </button>
+                <button type="button" class="toggle-pill" id="mute-toggle" aria-pressed="false">
+                  静音 <span class="mono pill-state">OFF</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="deck-caption mono">图 01 — 手动皮带传动唱机 · 拖住唱臂滑向任意音轨圈，松手落针；点击盘面音轨亦可直接下针。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 实时和弦进行监听带 -->
+    <section class="progression-strip" id="progression-strip" aria-label="当前播放和弦进行">
+      <div class="strip-inner">
+        <div class="strip-left">
+          <span class="mono strip-kicker">LIVE HARMONY · 实时和弦监听</span>
+          <strong id="strip-era-label">B♭ Rhythm Changes</strong>
+        </div>
+        <div class="strip-chords" id="strip-chords"></div>
+        <div class="strip-meta mono" id="strip-meta">126 BPM · SWING 67%</div>
+      </div>
+    </section>
+
+    <!-- 01–04 四大年代展厅（由 eras.js 渲染） -->
+    <div id="era-chapters"></div>
+
+    <!-- 封底与版权页 -->
+    <footer class="colophon-footer" data-theme-section="colophon">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div>
+            <span class="mono footer-kicker">COLOPHON · 封底版权页</span>
+            <h2 class="footer-title">曲终，针起。<br /><em>Side B is yours.</em></h2>
+          </div>
+          <button type="button" class="btn-back-top" data-scroll-target="#listening-room">
+            ↑ 回到唱机厅再听一面
+          </button>
+        </div>
+        <div class="footer-grid">
+          <div>
+            <span class="mono footer-col-label">SOUND ENGINE</span>
+            <p>100% WebAudio 实时合成：FM 电钢琴、锯齿波铜管、共振低通贝斯、金属泛音叮叮镲与程序黑胶底噪。无任何外部音频采样。</p>
+          </div>
+          <div>
+            <span class="mono footer-col-label">SHORTCUTS · 快捷键</span>
+            <p><span class="mono">Space</span> 播放 / 暂停 · <span class="mono">1–4</span> 切换年代 · <span class="mono">R</span> 切换 33⅓ / 45 转速 · <span class="mono">Esc</span> 合上档案卡</p>
+          </div>
+          <div>
+            <span class="mono footer-col-label">PRINT &amp; PAPER</span>
+            <p>瑞士网格编辑排版 · Georgia / Times 衬线展示字 · Consolas 等宽档案号 · 程序化纸纹颗粒与铜版专色。</p>
+          </div>
+        </div>
+        <div class="footer-bottom mono">
+          <span>GROOVE ARCHIVE · 黑胶与爵士简史 · 可交互听觉博物馆</span>
+          <span>33⅓ RPM — STEREO — MADE FOR LISTENING</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 底部迷你播放条 -->
+  <aside class="mini-player" id="mini-player" aria-label="迷你播放条" aria-hidden="true">
+    <div class="mini-disc-wrap" aria-hidden="true">
+      <div class="mini-disc" id="mini-disc"><span id="mini-disc-label"></span></div>
+    </div>
+    <div class="mini-info">
+      <span class="mono mini-code" id="mini-code">BN—1529 · 33⅓</span>
+      <strong class="mini-title" id="mini-title">摇摆时代 · Swing Era</strong>
+      <span class="mini-track" id="mini-track">A1 · Cotton Club 铜管齐奏</span>
+    </div>
+    <div class="mini-controls">
+      <button type="button" class="mini-btn" id="mini-prev" title="上一张年代唱片" aria-label="上一张年代唱片">◂|</button>
+      <button type="button" class="mini-play" id="mini-play" title="播放/暂停" aria-label="播放或暂停">
+        <span id="mini-play-icon" class="icon-play"></span>
+      </button>
+      <button type="button" class="mini-btn" id="mini-next" title="下一张年代唱片" aria-label="下一张年代唱片">|▸</button>
+      <button type="button" class="mini-btn mini-mute" id="mini-mute" title="静音切换" aria-label="静音切换">
+        <span id="mini-mute-text">声</span>
+      </button>
+      <button type="button" class="mini-return mono" data-scroll-target="#listening-room" title="回到唱机">TURNTABLE ↑</button>
+    </div>
+  </aside>
+
+  <!-- 博物馆档案弹窗 -->
+  <div class="archive-modal" id="archive-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-paper">
+      <div class="modal-band">
+        <span class="mono" data-modal-eyebrow>PORTRAIT 01</span>
+        <button type="button" class="modal-close" data-modal-close aria-label="关闭档案卡">✕ 合上档案</button>
+      </div>
+      <div class="modal-content">
+        <h3 id="modal-title" class="modal-title" data-modal-title>Charlie Parker</h3>
+        <p class="modal-sub" data-modal-sub></p>
+        <div class="modal-hairline"></div>
+        <p class="modal-body" data-modal-body></p>
+        <blockquote class="modal-quote mono" data-modal-quote></blockquote>
+        <div class="modal-facts" data-modal-facts></div>
+        <div class="modal-actions">
+          <button type="button" class="modal-audition-btn" data-modal-audition data-audition-kind="chord" data-audition-era="swing">
+            <span class="audition-wave-icon" aria-hidden="true">♪</span>
+            <span class="audition-btn-text">试听</span>
+          </button>
+          <span class="mono modal-hint">纯合成实时试听 · 约 4–6 秒</span>
+        </div>
+      </div>
+      <div class="modal-stamp mono" aria-hidden="true">ARCHIVE VERIFIED<br />GROOVE ARCHIVE</div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

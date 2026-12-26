@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light;
+  font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #23434b;
+  background: #dce5ea;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+button, input, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 1px solid #7b9ca4; outline-offset: 5px; }
+#film { position: relative; width: 100%; height: 100%; min-height: 320px; isolation: isolate; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.chrome { transition: opacity .4s ease, transform .4s ease, color .6s ease; }
+.film-header { position: absolute; top: 32px; left: 42px; right: 42px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.identity { color: inherit; display: flex; gap: 13px; align-items: center; text-decoration: none; pointer-events: auto; }
+.identity-mark { width: 19px; height: 24px; }
+.identity-name { font-family: "Songti SC", SimSun, serif; font-size: 20px; letter-spacing: 5px; }
+.identity-latin { font-size: 9px; letter-spacing: 2.5px; padding-left: 13px; border-left: 1px solid currentColor; opacity: .72; line-height: 15px; }
+.film-note { display: flex; align-items: center; gap: 9px; font-size: 8px; font-weight: 500; letter-spacing: 1.8px; opacity: .72; }
+.status-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.note-divider { margin: 0 4px; opacity: .5; }
+.side-note { position: absolute; left: 42px; top: 48%; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 8px; letter-spacing: 3px; opacity: .48; pointer-events: none; }
+.player-controls { position: absolute; bottom: 23px; left: 50%; width: min(840px, calc(100% - 84px)); padding: 17px 25px 13px; transform: translateX(-50%); border: 1px solid rgba(255, 255, 255, .38); border-radius: 6px; background: rgba(238, 244, 244, .72); box-shadow: 0 8px 40px rgba(19, 47, 56, .055); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); color: #28474e; }
+.chapters { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+.chapter { position: relative; display: flex; align-items: center; gap: 9px; padding: 0; border: 0; background: none; font-size: 10px; letter-spacing: 2px; opacity: .42; transition: opacity .2s; }
+.chapter span { font-size: 8px; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+.chapter i { position: absolute; height: 1px; width: 0; background: #3f636c; left: 0; bottom: -6px; transition: width .3s; }
+.chapter.active, .chapter:hover { opacity: 1; }
+.chapter.active i { width: calc(100% - 2px); }
+.seek-row { display: flex; align-items: center; gap: 15px; }
+.timecode { font-size: 9px; letter-spacing: .5px; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: .75; }
+.duration { opacity: .45; }
+#seek { --progress: 0%; appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; height: 15px; margin: 0; background: transparent; cursor: pointer; }
+#seek::-webkit-slider-runnable-track { height: 1px; background: linear-gradient(to right, #31535b var(--progress), rgba(49, 83, 91, .2) var(--progress)); }
+#seek::-moz-range-track { height: 1px; background: rgba(49, 83, 91, .2); }
+#seek::-moz-range-progress { height: 1px; background: #31535b; }
+#seek::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 6px; height: 6px; margin-top: -2.5px; border-radius: 50%; border: none; background: #31535b; box-shadow: 0 0 0 3px rgba(255,255,255,.35); }
+#seek::-moz-range-thumb { width: 6px; height: 6px; border: 0; border-radius: 50%; background: #31535b; }
+.control-row, .control-group { display: flex; align-items: center; }
+.control-row { justify-content: space-between; margin-top: 8px; }
+.control-group { gap: 13px; }
+.control-group-right { gap: 14px; }
+.icon-button { width: 27px; height: 27px; padding: 5px; display: grid; place-items: center; background: none; border: 0; opacity: .75; }
+.icon-button:hover, .text-button:hover { opacity: 1; }
+.icon-button svg { width: 18px; height: 18px; }
+.play-button { border: 1px solid rgba(49, 83, 91, .4); border-radius: 50%; width: 29px; height: 29px; padding: 5px; }
+.control-caption { font-family: "Songti SC", SimSun, serif; font-size: 10px; letter-spacing: 2px; opacity: .55; }
+.text-button, .aspect { background: none; border: 0; font-size: 9px; letter-spacing: 1px; opacity: .65; padding: 5px; }
+.text-button { min-width: 32px; }
+.separator { height: 11px; width: 1px; background: currentColor; opacity: .15; }
+.aspect-switch { display: flex; gap: 5px; }
+.aspect { padding: 4px 7px; border-radius: 2px; }
+.aspect.active { opacity: 1; background: rgba(49, 83, 91, .09); }
+.collapse-button { padding-right: 0; }
+.collapse-button span { padding-left: 5px; font-size: 12px; }
+.show-controls { display: none; position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); width: 36px; height: 25px; border: 1px solid rgba(255,255,255,.4); border-radius: 4px; background: rgba(238,244,244,.6); opacity: .55; }
+body.controls-collapsed .player-controls { opacity: 0; pointer-events: none; transform: translate(-50%, 15px); }
+body.controls-collapsed .show-controls { display: block; }
+body.capture-mode .chrome { display: none !important; }
+body[data-scene="impact"] .film-header, body[data-scene="impact"] .side-note { color: #dce8e9; }
+body[data-scene="endcard"] .film-header, body[data-scene="endcard"] .side-note { color: #23434b; }
+.portrait .film-header { top: 27px; left: 28px; right: 28px; }
+.portrait .identity-name { font-size: 18px; }
+.portrait .identity-latin { display: none; }
+.portrait .film-note { font-size: 7px; letter-spacing: 1px; }
+.portrait .film-note .note-divider, .portrait .film-note .status-dot { display: none; }
+.portrait .side-note { display: none; }
+.portrait .player-controls { width: calc(100% - 38px); bottom: 19px; padding: 15px 17px 12px; }
+.portrait .chapters { margin-bottom: 14px; }
+.portrait .chapter { font-size: 9px; gap: 5px; letter-spacing: 1px; }
+.portrait .control-caption { display: none; }
+.portrait .control-group { gap: 9px; }
+.portrait .control-group-right { gap: 7px; }
+.portrait .collapse-button { display: block; font-size: 0; min-width: 20px; padding: 0; }
+.portrait .collapse-button span { font-size: 16px; padding: 0; }
+.portrait .seek-row { gap: 10px; }
+.portrait .timecode { font-size: 8px; }
+@media (max-height: 560px) {
+  .film-header { top: 20px; }
+  .player-controls { bottom: 12px; padding-top: 12px; padding-bottom: 8px; }
+  .chapters { margin-bottom: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .chrome { transition: none; } }

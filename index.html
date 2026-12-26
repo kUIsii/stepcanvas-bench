@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b83227'/><text x='16' y='22' text-anchor='middle' font-size='18' fill='%23fbf8f2' font-family='serif'>印</text></svg>">
+<title>StepCanvas 四大创意方向 · 五模型盲测展厅</title>
+<style>
+  :root {
+    --bg: #f3ede2;
+    --paper: #fbf8f2;
+    --ink: #1e1b17;
+    --muted: #6e6559;
+    --line: #dcd2c3;
+    --accent: #b83227;
+    --step-bg: #f9efec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Georgia", "Noto Serif SC", "Songti SC", "STSong", serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 48px 24px 88px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 28px; margin-bottom: 36px; }
+  .eyebrow { font-family: ui-monospace, Consolas, monospace; font-size: 12px; letter-spacing: .12em; color: var(--accent); text-transform: uppercase; }
+  h1 { font-size: clamp(28px, 4vw, 44px); margin: 10px 0 12px; line-height: 1.2; }
+  .lead { color: var(--muted); max-width: 780px; margin: 0 0 20px; font-size: 16px; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    display: inline-block; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--paper); color: var(--ink); text-decoration: none; font-size: 13px;
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .pill.accent { border-color: var(--accent); color: var(--accent); }
+  .pill:hover { background: #ebe3d6; }
+  .tbl-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; margin: 16px 0 40px; }
+  table { width: 100%; border-collapse: collapse; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13.5px; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  th { background: #ede6d9; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  tr.hl td { background: var(--step-bg); }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+  .batch { margin-top: 48px; }
+  .batch-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 20px; gap: 12px; }
+  .batch-head h2 { margin: 0; font-size: 24px; }
+  .sub { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; font-family: -apple-system, "Segoe UI", "PingFang SC", sans-serif; }
+  .brief-link { color: var(--muted); text-decoration: none; font-size: 13px; white-space: nowrap; font-family: ui-monospace, Consolas, monospace; }
+  .brief-link:hover { color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .card {
+    display: flex; flex-direction: column; gap: 10px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px;
+  }
+  .card.is-step { background: var(--step-bg); border-color: #d99d97; }
+  .card-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .rank { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); }
+  .score { font-size: 26px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .card.is-step .score { color: var(--accent); }
+  .card h3 { margin: 0; font-size: 13.5px; word-break: break-word; }
+  .meta { margin: 0; font-size: 12px; color: var(--muted); font-family: -apple-system, "Segoe UI", "PingFang SC", sans-serif; }
+  video { width: 100%; border-radius: 6px; background: #141210; aspect-ratio: 16 / 9; }
+  .actions { margin-top: auto; padding-top: 6px; }
+  .btn {
+    display: inline-block; width: 100%; text-align: center; padding: 8px 10px;
+    border-radius: 6px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none;
+    font-size: 12.5px; font-family: -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+  }
+  .card.is-step .btn { border-color: var(--accent); color: var(--accent); }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .card.is-step .btn:hover { background: var(--accent); color: #fff; }
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: -28px; margin-bottom: 32px; font-family: -apple-system, "Segoe UI", "PingFang SC", sans-serif; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">StepCanvas Benchmark · 2026-12</div>
+    <h1>四大创意方向 · 五模型盲测展厅</h1>
+    <p class="lead">按 StepCanvas 四大方向（Game / 3D / Web / Code2Video）搭建的离线同题对比集。全部 20 份作品采用同一批次一字不差的任务书、零外链依赖，统一打乱代号盲评（主评委 <code>gemini-4-neon</code>）。</p>
+    <div class="nav-pills">
+      <a class="pill" href="#01-inkblade">① 墨刃 (Game)</a>
+      <a class="pill" href="#02-espresso">② 咖啡机 (3D)</a>
+      <a class="pill" href="#03-vinyl-jazz">③ 黑胶爵士 (Web)</a>
+      <a class="pill" href="#04-waterdrop-video">④ 水滴短片 (Video)</a>
+      <a class="pill accent" href="./docs/summary.html">测评反馈摘要 ↗</a>
+      <a class="pill accent" href="./docs/step-dev-log.html">step-canvas-internal 独立开发记录 ↗</a>
+    </div>
+  </header>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>模型</th><th>档位</th>
+          <th class="num">墨刃</th><th class="num">咖啡机</th><th class="num">黑胶</th><th class="num">水滴</th>
+          <th class="num">均分</th><th class="num">冠军</th>
+          <th class="num">4 题耗时</th><th class="num">总 Token</th><th class="num">费用 (CNY)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><code>gemini-helium</code></td><td>xhigh</td><td class='num'>74</td><td class='num'>85</td><td class='num'>73</td><td class='num'>73</td><td class='num'><strong>76.25</strong></td><td class='num'>1</td><td class='num'>41.8 min</td><td class='num'>11.17M</td><td class='num'>约 37.57</td></tr><tr><td>2</td><td><code>kimi-k3.2-flash</code></td><td>max / high</td><td class='num'>92</td><td class='num'>75</td><td class='num'>63</td><td class='num'>75</td><td class='num'><strong>76.25</strong></td><td class='num'>1</td><td class='num'>154.8 min</td><td class='num'>40.35M</td><td class='num'>约 11.38</td></tr><tr><td>3</td><td><code>deepseek-v4.1-flash-1214</code></td><td>max</td><td class='num'>50</td><td class='num'>77</td><td class='num'>85</td><td class='num'>83</td><td class='num'><strong>73.75</strong></td><td class='num'>2</td><td class='num'>209.8 min</td><td class='num'>215.10M</td><td class='num'>约 13.15–26.30</td></tr><tr><td>4</td><td><code>kimi-k3.1-pro</code></td><td>max</td><td class='num'>67</td><td class='num'>39</td><td class='num'>47</td><td class='num'>48</td><td class='num'><strong>50.25</strong></td><td class='num'>0</td><td class='num'>142.7 min</td><td class='num'>22.34M</td><td class='num'>约 55.81</td></tr><tr class='hl'><td>5</td><td><code>step-canvas-internal</code></td><td>max</td><td class='num'>47</td><td class='num'>38</td><td class='num'>76</td><td class='num'>37</td><td class='num'><strong>49.50</strong></td><td class='num'>0</td><td class='num'>92.9 min</td><td class='num'>20.76M</td><td class='num'>实扣 26.01</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">注：费用列中前四项按公开单价及 1 USD = 7.25 CNY 估算；<code>step-canvas-internal</code> 为官方接口实扣。<code>02-espresso</code> 共用仓库内单份 <code>shared/three</code>（v0.172.0）。</p>
+
+  <section class='batch' id='01-inkblade'><div class='batch-head'><div><h2>① 墨刃 · 一击决胜</h2><p class='sub'>Game · 2D 水墨武侠 · Canvas 2D + WebAudio</p></div><a class='brief-link' href='./docs/briefs/01-inkblade.md' target='_blank'>任务书 ↗</a></div><div class='grid'><article class='card'><div class='card-top'><span class='rank'>#1</span><span class='score'>92</span></div><h3><code>kimi-k3.2-flash</code></h3><p class='meta'>思考档位：max / high</p><div class='actions'><a class='btn' href='./demos/01-inkblade/kimi-k3-2-flash/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card'><div class='card-top'><span class='rank'>#2</span><span class='score'>74</span></div><h3><code>gemini-helium</code></h3><p class='meta'>思考档位：xhigh</p><div class='actions'><a class='btn' href='./demos/01-inkblade/gemini-helium/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card'><div class='card-top'><span class='rank'>#3</span><span class='score'>67</span></div><h3><code>kimi-k3.1-pro</code></h3><p class='meta'>思考档位：max</p><div class='actions'><a class='btn' href='./demos/01-inkblade/kimi-k3-1-pro/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card'><div class='card-top'><span class='rank'>#4</span><span class='score'>50</span></div><h3><code>deepseek-v4.1-flash-1214</code></h3><p class='meta'>思考档位：max</p><div class='actions'><a class='btn' href='./demos/01-inkblade/deepseek-v4-1-flash-1214/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card is-step'><div class='card-top'><span class='rank'>#5</span><span class='score'>47</span></div><h3><code>step-canvas-internal</code></h3><p class='meta'>思考档位：max</p><div class='actions'><a class='btn' href='./demos/01-inkblade/step-canvas-internal/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article></div></section><section class='batch' id='02-espresso'><div class='batch-head'><div><h2>② E61 双锅炉意式咖啡机</h2><p class='sub'>3D · 工业设计交互拆解 · Three.js 0.172.0</p></div><a class='brief-link' href='./docs/briefs/02-espresso.md' target='_blank'>任务书 ↗</a></div><div class='grid'><article class='card'><div class='card-top'><span class='rank'>#1</span><span class='score'>85</span></div><h3><code>gemini-helium</code></h3><p class='meta'>思考档位：xhigh</p><div class='actions'><a class='btn' href='./demos/02-espresso/gemini-helium/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card'><div class='card-top'><span class='rank'>#2</span><span class='score'>77</span></div><h3><code>deepseek-v4.1-flash-1214</code></h3><p class='meta'>思考档位：max</p><div class='actions'><a class='btn' href='./demos/02-espresso/deepseek-v4-1-flash-1214/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card'><div class='card-top'><span class='rank'>#3</span><span class='score'>75</span></div><h3><code>kimi-k3.2-flash</code></h3><p class='meta'>思考档位：max / high</p><div class='actions'><a class='btn' href='./demos/02-espresso/kimi-k3-2-flash/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card'><div class='card-top'><span class='rank'>#4</span><span class='score'>39</span></div><h3><code>kimi-k3.1-pro</code></h3><p class='meta'>思考档位：max</p><div class='actions'><a class='btn' href='./demos/02-espresso/kimi-k3-1-pro/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card is-step'><div class='card-top'><span class='rank'>#5</span><span class='score'>38</span></div><h3><code>step-canvas-internal</code></h3><p class='meta'>思考档位：max</p><div class='actions'><a class='btn' href='./demos/02-espresso/step-canvas-internal/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article></div></section><section class='batch' id='03-vinyl-jazz'><div class='batch-head'><div><h2>③ 黑胶与爵士简史</h2><p class='sub'>Web · 可交互听觉博物馆 · 编辑排版 + WebAudio</p></div><a class='brief-link' href='./docs/briefs/03-vinyl-jazz.md' target='_blank'>任务书 ↗</a></div><div class='grid'><article class='card'><div class='card-top'><span class='rank'>#1</span><span class='score'>85</span></div><h3><code>deepseek-v4.1-flash-1214</code></h3><p class='meta'>思考档位：max</p><div class='actions'><a class='btn' href='./demos/03-vinyl-jazz/deepseek-v4-1-flash-1214/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card is-step'><div class='card-top'><span class='rank'>#2</span><span class='score'>76</span></div><h3><code>step-canvas-internal</code></h3><p class='meta'>思考档位：max</p><div class='actions'><a class='btn' href='./demos/03-vinyl-jazz/step-canvas-internal/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card'><div class='card-top'><span class='rank'>#3</span><span class='score'>73</span></div><h3><code>gemini-helium</code></h3><p class='meta'>思考档位：xhigh</p><div class='actions'><a class='btn' href='./demos/03-vinyl-jazz/gemini-helium/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card'><div class='card-top'><span class='rank'>#4</span><span class='score'>63</span></div><h3><code>kimi-k3.2-flash</code></h3><p class='meta'>思考档位：max / high</p><div class='actions'><a class='btn' href='./demos/03-vinyl-jazz/kimi-k3-2-flash/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card'><div class='card-top'><span class='rank'>#5</span><span class='score'>47</span></div><h3><code>kimi-k3.1-pro</code></h3><p class='meta'>思考档位：max</p><div class='actions'><a class='btn' href='./demos/03-vinyl-jazz/kimi-k3-1-pro/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article></div></section><section class='batch' id='04-waterdrop-video'><div class='batch-head'><div><h2>④ 一颗水滴的 18 秒旅程</h2><p class='sub'>Code2Video · 确定性短片 · 16:9 / 9:16 + MP4</p></div><a class='brief-link' href='./docs/briefs/04-waterdrop-video.md' target='_blank'>任务书 ↗</a></div><div class='grid'><article class='card'><div class='card-top'><span class='rank'>#1</span><span class='score'>83</span></div><h3><code>deepseek-v4.1-flash-1214</code></h3><p class='meta'>思考档位：max</p><video controls preload='metadata' playsinline src='./videos/dewborn-deepseek-v4-1-flash-1214-16x9.mp4'></video><div class='actions'><a class='btn' href='./demos/04-waterdrop-video/deepseek-v4-1-flash-1214/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card'><div class='card-top'><span class='rank'>#2</span><span class='score'>75</span></div><h3><code>kimi-k3.2-flash</code></h3><p class='meta'>思考档位：max / high</p><video controls preload='metadata' playsinline src='./videos/dewborn-kimi-k3-2-flash-16x9.mp4'></video><div class='actions'><a class='btn' href='./demos/04-waterdrop-video/kimi-k3-2-flash/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card'><div class='card-top'><span class='rank'>#3</span><span class='score'>73</span></div><h3><code>gemini-helium</code></h3><p class='meta'>思考档位：xhigh</p><video controls preload='metadata' playsinline src='./videos/dewborn-gemini-helium-16x9.mp4'></video><div class='actions'><a class='btn' href='./demos/04-waterdrop-video/gemini-helium/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card'><div class='card-top'><span class='rank'>#4</span><span class='score'>48</span></div><h3><code>kimi-k3.1-pro</code></h3><p class='meta'>思考档位：max</p><video controls preload='metadata' playsinline src='./videos/dewborn-kimi-k3-1-pro-16x9.mp4'></video><div class='actions'><a class='btn' href='./demos/04-waterdrop-video/kimi-k3-1-pro/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article><article class='card is-step'><div class='card-top'><span class='rank'>#5</span><span class='score'>37</span></div><h3><code>step-canvas-internal</code></h3><p class='meta'>思考档位：max</p><video controls preload='metadata' playsinline src='./videos/dewborn-step-canvas-internal-16x9.mp4'></video><div class='actions'><a class='btn' href='./demos/04-waterdrop-video/step-canvas-internal/' target='_blank' rel='noopener'>在线打开作品 ↗</a></div></article></div></section>
+
+  <footer>
+    全部作品均已剥离截图与临时脚本，仅保留可运行源码与 5 支 16:9 导出 MP4。所有文档与开发记录均已完成脱敏（无 API Key、无本机路径）。
+  </footer>
+</div>
+</body>
+</html>

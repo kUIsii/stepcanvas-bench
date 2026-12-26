@@ -1,0 +1,492 @@
+:root {
+  --bg-matte: #0e191e;
+  --dock-bg: rgba(16, 30, 36, 0.56);
+  --dock-bg-light: rgba(244, 242, 236, 0.72);
+  --dock-border: rgba(226, 237, 242, 0.16);
+  --dock-text: rgba(240, 245, 247, 0.9);
+  --dock-muted: rgba(208, 222, 228, 0.62);
+  --accent: #dbe9ee;
+  --accent-active: #ffffff;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Cascadia Mono", monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg-matte);
+  color: var(--dock-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.stage-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #182b33 0%, #0b1418 100%);
+  overflow: hidden;
+}
+
+.film-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #dce5ea;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+}
+
+#film-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* Reveal chip when dock is collapsed */
+.controls-reveal-wrap {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  z-index: 12;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.film-frame.controls-collapsed .controls-reveal-wrap {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.film-frame.controls-hidden .controls-reveal-wrap,
+.film-frame.controls-hidden .control-dock {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden;
+}
+
+.reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(16, 30, 36, 0.42);
+  color: rgba(242, 246, 248, 0.92);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.reveal-btn:hover {
+  background: rgba(16, 30, 36, 0.68);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.reveal-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d8ecf2;
+}
+
+/* Main translucent control dock */
+.control-dock {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8px 12px 9px;
+  border-radius: 12px;
+  background: var(--dock-bg);
+  border: 1px solid var(--dock-border);
+  box-shadow: 0 10px 32px rgba(4, 12, 16, 0.28);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  z-index: 15;
+  transition: opacity 280ms ease, transform 280ms ease, background 360ms ease, border-color 360ms ease;
+}
+
+.film-frame.controls-collapsed .control-dock {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+}
+
+.film-frame.is-light-scene .control-dock {
+  background: var(--dock-bg-light);
+  border-color: rgba(23, 58, 70, 0.14);
+  color: rgba(20, 42, 50, 0.9);
+  box-shadow: 0 10px 28px rgba(23, 58, 70, 0.08);
+}
+
+.film-frame.is-light-scene .ctrl-btn,
+.film-frame.is-light-scene .act-btn,
+.film-frame.is-light-scene .seg-btn {
+  color: rgba(20, 42, 50, 0.72);
+}
+
+.film-frame.is-light-scene .ctrl-btn:hover,
+.film-frame.is-light-scene .act-btn:hover,
+.film-frame.is-light-scene .seg-btn:hover {
+  color: #102a33;
+  background: rgba(23, 58, 70, 0.08);
+}
+
+.film-frame.is-light-scene .act-btn.is-active,
+.film-frame.is-light-scene .seg-btn.is-active {
+  color: #102a33;
+  background: rgba(23, 58, 70, 0.12);
+}
+
+.film-frame.is-light-scene .timecode {
+  color: rgba(20, 42, 50, 0.85);
+}
+
+.film-frame.is-light-scene .scrub-bg {
+  background: rgba(23, 58, 70, 0.16);
+}
+
+.film-frame.is-light-scene .scrub-fill {
+  background: rgba(23, 58, 70, 0.82);
+}
+
+.film-frame.is-light-scene .scrub-thumb {
+  background: #173a46;
+  box-shadow: 0 0 0 3px rgba(23, 58, 70, 0.14);
+}
+
+.film-frame.is-light-scene .tick {
+  background: rgba(23, 58, 70, 0.34);
+}
+
+.film-frame.is-light-scene .reveal-btn {
+  background: rgba(244, 242, 236, 0.78);
+  border-color: rgba(23, 58, 70, 0.22);
+  color: #173a46;
+}
+
+.film-frame.is-light-scene .reveal-dot {
+  background: #173a46;
+}
+
+.film-frame.is-light-scene .seg-group {
+  background: rgba(23, 58, 70, 0.06);
+  border-color: rgba(23, 58, 70, 0.1);
+}
+
+/* Scrubber */
+.scrubber-wrap {
+  position: relative;
+  padding: 2px 0 8px;
+}
+
+.scrub-tooltip {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(11, 24, 30, 0.86);
+  color: #eff6f8;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+  white-space: nowrap;
+}
+
+.scrubber-wrap.is-hovering .scrub-tooltip,
+.scrubber-wrap.is-dragging .scrub-tooltip {
+  opacity: 1;
+}
+
+.scrub-track {
+  position: relative;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.scrub-bg {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  border-radius: 99px;
+  background: rgba(232, 242, 246, 0.24);
+  transition: height 140ms ease;
+}
+
+.scrub-track:hover .scrub-bg,
+.scrubber-wrap.is-dragging .scrub-bg {
+  height: 3.5px;
+}
+
+.scrub-act-ticks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tick {
+  position: absolute;
+  top: 50%;
+  width: 1px;
+  height: 7px;
+  transform: translate(-50%, -50%);
+  background: rgba(235, 244, 247, 0.36);
+}
+
+.scrub-fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0%;
+  height: 2px;
+  border-radius: 99px;
+  transform: translateY(-50%);
+  background: rgba(248, 251, 252, 0.94);
+  pointer-events: none;
+  transition: height 140ms ease;
+}
+
+.scrub-track:hover .scrub-fill,
+.scrubber-wrap.is-dragging .scrub-fill {
+  height: 3.5px;
+}
+
+.scrub-thumb {
+  position: absolute;
+  left: 0%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  transition: transform 140ms ease;
+}
+
+.scrub-track:hover .scrub-thumb,
+.scrubber-wrap.is-dragging .scrub-thumb {
+  transform: translate(-50%, -50%) scale(1.22);
+}
+
+/* Row controls */
+.dock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dock-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--dock-text);
+  cursor: pointer;
+  padding: 0 7px;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.icon-btn {
+  width: 28px;
+  padding: 0;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+#btn-play .icon-pause { display: none; }
+#btn-play.is-playing .icon-play { display: none; }
+#btn-play.is-playing .icon-pause { display: block; }
+
+#btn-mute .icon-sound-off { display: none; }
+#btn-mute.is-muted .icon-sound-on { display: none; }
+#btn-mute.is-muted .icon-sound-off { display: block; }
+
+.timecode {
+  margin-left: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: rgba(242, 247, 249, 0.9);
+  white-space: nowrap;
+}
+
+.time-sep {
+  opacity: 0.45;
+  margin: 0 2px;
+}
+
+.dock-acts {
+  gap: 2px;
+}
+
+.act-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dock-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.act-btn:hover {
+  color: var(--accent-active);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.act-btn.is-active {
+  color: var(--accent-active);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.act-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: 0.72;
+}
+
+.seg-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.seg-btn {
+  height: 22px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--dock-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.seg-btn:hover {
+  color: var(--accent-active);
+}
+
+.seg-btn.is-active {
+  color: var(--accent-active);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Portrait compact dock layout */
+.stage-root[data-aspect="9:16"] .control-dock {
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 7px 9px 8px;
+}
+
+.stage-root[data-aspect="9:16"] .dock-row {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.stage-root[data-aspect="9:16"] .dock-acts {
+  order: 3;
+  width: 100%;
+  justify-content: space-between;
+  padding-top: 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.film-frame.is-light-scene .stage-root[data-aspect="9:16"] .dock-acts,
+.stage-root[data-aspect="9:16"] .film-frame.is-light-scene .dock-acts {
+  border-top-color: rgba(23, 58, 70, 0.08);
+}
+
+.stage-root[data-aspect="9:16"] .act-btn {
+  flex: 1;
+  justify-content: center;
+  padding: 0 4px;
+  font-size: 10.5px;
+}
+
+@media (max-width: 760px) {
+  .control-dock {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+  .dock-row {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .dock-acts {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#eee9e1" />
+  <title>OFFICINA E61 · 意式咖啡机三维拆解展厅</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23525b4d'/%3E%3Ctext x='6' y='22' fill='%23f3eee2' font-family='Georgia' font-size='17'%3E61%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {"imports":{"three":"../../../shared/three/build/three.module.js","three/addons/":"../../../shared/three/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <main id="app">
+    <div id="viewport" aria-label="E61 双锅炉咖啡机三维交互展厅"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="brand panel">
+      <div class="eyebrow"><span class="brand-dot"></span> OFFICINA <span class="edition">/ N° 061</span></div>
+      <h1>La Meccanica <em>del caffè.</em></h1>
+      <p>E61 · 双锅炉复古半自动咖啡机</p>
+      <div class="spec-line"><span>手工装配</span><i></i><span>1961 — 2026</span><i></i><span>意大利设计</span></div>
+    </header>
+
+    <nav class="view-nav panel" aria-label="预设机位">
+      <span class="micro-label">观察视角 / VIEW</span>
+      <button class="view active" data-view="overview" title="整机 3/4 主视角"><span class="view-icon">◇</span><span>整机</span><kbd>1</kbd></button>
+      <button class="view" data-view="group" title="E61 冲煮头特写"><span class="view-icon">◉</span><span>冲煮头</span><kbd>2</kbd></button>
+      <button class="view" data-view="gauge" title="双压力表特写"><span class="view-icon">◔</span><span>压力表</span><kbd>3</kbd></button>
+      <button class="view" data-view="exploded" title="内部结构全景"><span class="view-icon">▤</span><span>内部结构</span><kbd>4</kbd></button>
+      <button class="view" data-view="top" title="俯视温杯区"><span class="view-icon">▦</span><span>温杯区</span><kbd>5</kbd></button>
+    </nav>
+
+    <aside class="part-card panel" id="part-card" aria-live="polite">
+      <div class="part-card-top"><span class="micro-label">零件档案 / COMPONENT</span><button id="close-card" title="关闭说明">×</button></div>
+      <span class="part-number" id="part-number">01 / 09</span>
+      <h2 id="part-title">E61 热虹吸冲煮头</h2>
+      <p id="part-description"></p>
+      <div class="part-facts"><div><span>材质</span><strong id="part-material"></strong></div><div><span>工艺</span><strong id="part-process"></strong></div></div>
+    </aside>
+
+    <div class="scene-hint"><span class="mouse-symbol">↔</span> 拖拽旋转 <b>·</b> 滚轮缩放 <b>·</b> 点击零件查看档案</div>
+
+    <section class="control-dock panel" aria-label="咖啡机控制台">
+      <div class="dock-section brew-section">
+        <div class="dock-label"><span class="status-led" id="status-led"></span><span id="machine-status">READY TO BREW</span></div>
+        <button id="brew-btn" class="primary-btn"><span class="cup-icon">◡</span><span id="brew-label">开始萃取</span><span class="btn-arrow">↗</span></button>
+        <div class="brew-progress"><div id="brew-progress"></div></div>
+        <div class="brew-readout"><span id="pressure-readout">0.0 <small>bar</small></span><span id="brew-time">00 : 00</span></div>
+        <button class="steam-toggle" id="steam-btn"><span class="steam-symbol">≋</span> 蒸汽棒 <span id="steam-state">关闭</span></button>
+      </div>
+
+      <div class="dock-divider"></div>
+      <div class="dock-section explode-section">
+        <div class="section-heading"><span class="micro-label">机械之美 / EXPLODE</span><button class="text-btn" id="info-btn">零件说明 <span>i</span></button></div>
+        <div class="explode-value"><span id="explode-value">0</span><small>%</small><span class="explode-caption" id="explode-caption">完整装配</span></div>
+        <input type="range" id="explode-slider" min="0" max="100" value="0" aria-label="无级拆解百分比" />
+        <div class="range-labels"><span>ASSEMBLED</span><span>EXPLODED</span></div>
+        <button class="secondary-btn" id="explode-btn"><span>✣</span><span id="explode-label">一键拆解</span><span>→</span></button>
+      </div>
+
+      <div class="dock-divider"></div>
+      <div class="dock-section finish-section">
+        <span class="micro-label">材质与配色 / FINISH</span>
+        <div class="skin-options" role="group" aria-label="外观配色">
+          <button class="skin active" data-skin="silver" title="拉丝银 × 胡桃木" aria-label="拉丝银与胡桃木"><span style="--swatch:#b7b9b5;--accent:#65432c"></span></button>
+          <button class="skin" data-skin="black" title="哑光黑 × 黄铜" aria-label="哑光黑与黄铜"><span style="--swatch:#343633;--accent:#ba9558"></span></button>
+          <button class="skin" data-skin="cream" title="奶油白 × 深橡木" aria-label="奶油白与深橡木"><span style="--swatch:#ded5bb;--accent:#3c2c23"></span></button>
+        </div>
+        <div class="finish-name" id="finish-name">拉丝银 <span>×</span> 胡桃木</div>
+        <div class="finish-note" id="finish-note">Brushed steel / Oiled walnut</div>
+      </div>
+    </section>
+
+    <div class="live-badge"><span></span> REALTIME 3D <b>·</b> PBR</div>
+    <div class="loading" id="loading"><span class="loader-ring"></span><span>正在装配精密机械…</span></div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

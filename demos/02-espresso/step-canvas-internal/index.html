@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e9e4da" />
+  <link rel="icon" href="data:," />
+  <title>OFFICINA — E61 双锅炉交互拆解展厅</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../../shared/three/build/three.module.js",
+        "three/addons/": "../../../shared/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app">
+    <section id="viewport" aria-label="意式咖啡机三维交互展台">
+      <canvas id="scene"></canvas>
+      <div class="stage-vignette" aria-hidden="true"></div>
+      <header class="brand">
+        <div class="brand-mark"><span></span> OFFICINA</div>
+        <h1>E61 <em>Dual Boiler</em></h1>
+        <p>意式咖啡机 · 三维交互拆解展厅</p>
+      </header>
+      <div class="edition">STUDIO SERIES <b>02</b></div>
+      <div id="part-labels" aria-hidden="true"></div>
+      <aside id="part-card" class="part-card" aria-live="polite">
+        <button id="close-card" aria-label="关闭零件说明">×</button>
+        <span class="card-kicker">COMPONENT NOTE</span>
+        <h2 id="card-title">E61 冲煮头</h2>
+        <p id="card-copy"></p>
+        <div class="card-meta"><span id="card-material"></span><span id="card-process"></span></div>
+      </aside>
+      <nav class="view-dock" aria-label="预设机位">
+        <button data-view="overview" class="active"><span>01</span> 整机</button>
+        <button data-view="group"><span>02</span> 冲煮头</button>
+        <button data-view="gauge"><span>03</span> 压力表</button>
+        <button data-view="explode"><span>04</span> 拆解</button>
+        <button data-view="top"><span>05</span> 温杯区</button>
+      </nav>
+      <div class="gesture-hint"><i></i> 拖拽旋转 · 滚轮缩放 · 点击零件查看工艺</div>
+      <div id="loading"><span class="loader-ring"></span><b>正在布置展厅</b></div>
+    </section>
+
+    <aside class="console" aria-label="咖啡机控制台">
+      <div class="console-head">
+        <div><span class="eyebrow">INTERACTIVE MANUAL</span><h2>探索机械之美</h2></div>
+        <div class="status-pill"><i></i><span id="machine-status">待机就绪</span></div>
+      </div>
+
+      <section class="control-section explode-section">
+        <div class="section-title"><span>01</span><h3>结构拆解</h3><output id="explode-value">0%</output></div>
+        <button id="explode-toggle" class="primary-action"><span class="action-icon">⌘</span><span id="explode-action-text">一键拆解</span><kbd>E</kbd></button>
+        <label class="slider-label" for="explode-range"><span>完整装配</span><span>工程展开</span></label>
+        <input id="explode-range" type="range" min="0" max="100" value="0" aria-label="拆解程度" />
+      </section>
+
+      <section class="control-section">
+        <div class="section-title"><span>02</span><h3>外观工艺</h3></div>
+        <div class="skin-grid" role="group" aria-label="外观配色">
+          <button data-skin="silver" class="skin-button active" aria-label="拉丝银与胡桃木">
+            <i class="swatch silver"></i><span>拉丝银</span><small>胡桃木</small>
+          </button>
+          <button data-skin="noir" class="skin-button" aria-label="哑光黑与黄铜">
+            <i class="swatch noir"></i><span>曜石黑</span><small>黄铜</small>
+          </button>
+          <button data-skin="cream" class="skin-button" aria-label="奶油白与深橡木">
+            <i class="swatch cream"></i><span>奶油白</span><small>深橡木</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="control-section brew-section">
+        <div class="section-title"><span>03</span><h3>萃取演示</h3><output id="pressure-value">0.0 BAR</output></div>
+        <div class="brew-actions">
+          <button id="brew-toggle" class="brew-button"><span class="brew-drop"></span><span id="brew-action-text">开始萃取</span><kbd>B</kbd></button>
+          <button id="steam-toggle" class="steam-button" aria-pressed="false" title="开启蒸汽棒"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20c-3-3 3-5 0-8M12 20c-3-3 3-5 0-8M17 20c-3-3 3-5 0-8M7 6c-2-2 2-3 0-5M12 6c-2-2 2-3 0-5M17 6c-2-2 2-3 0-5"/></svg><span>蒸汽</span></button>
+        </div>
+        <div class="brew-readout">
+          <div><span>锅炉温度</span><b id="temp-value">93.0 °C</b></div>
+          <div class="readout-bar"><i id="pressure-bar"></i></div>
+          <div><span>萃取进度</span><b id="brew-time">00:00</b></div>
+        </div>
+      </section>
+
+      <section class="control-section labels-section">
+        <div class="section-title"><span>04</span><h3>零件说明</h3></div>
+        <label class="switch-row"><span>显示工程标注</span><input id="labels-toggle" type="checkbox" /><i></i></label>
+      </section>
+
+      <footer class="console-foot"><span>E61 · 双锅炉 · 旋转泵</span><b>DESIGNED TO BE OPENED</b></footer>
+    </aside>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

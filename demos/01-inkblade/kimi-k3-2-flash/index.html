@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>墨刃 · 一击决胜</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23b83227'/%3E%3Cpath d='M7 24L25 6M9 9l14 14' stroke='%23efe8da' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="ink-rough" x="-12%" y="-12%" width="124%" height="124%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.2" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="ink-rough-strong" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="4" seed="19" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <button id="muteBtn" class="mute-btn" type="button" aria-label="切换音效">
+    <span class="mute-seal">音</span><span id="muteLabel">风鸣</span>
+  </button>
+
+  <header id="hud" class="hud hidden" aria-live="polite">
+    <div class="hud-side hud-player">
+      <div class="hud-name-row">
+        <span class="name-seal">刃</span>
+        <span class="hud-name">无名客</span>
+        <span id="playerMarks" class="vitality-marks"><i></i><i></i><i></i></span>
+      </div>
+      <div class="posture-track"><div id="playerPostureLag" class="posture-lag"></div><div id="playerPosture" class="posture-fill"></div></div>
+      <div class="stamina-track"><div id="playerStamina" class="stamina-fill"></div></div>
+    </div>
+
+    <div class="hud-center">
+      <div id="stageSeal" class="stage-seal">壹</div>
+      <div id="stageShortName" class="stage-short">竹影</div>
+    </div>
+
+    <div class="hud-side hud-boss">
+      <div class="hud-name-row">
+        <span id="bossMarks" class="vitality-marks"><i></i><i></i><i></i></span>
+        <span id="bossHudName" class="hud-name">竹影浪人</span>
+        <span id="bossSeal" class="name-seal">竹</span>
+      </div>
+      <div class="posture-track"><div id="bossPostureLag" class="posture-lag"></div><div id="bossPosture" class="posture-fill"></div></div>
+    </div>
+  </header>
+
+  <div id="introBanner" class="intro-banner hidden" aria-hidden="true">
+    <div class="intro-ink-line"></div>
+    <div id="introTitle" class="intro-title">壹 · 竹影浪人</div>
+    <div id="introSub" class="intro-sub">起手有迹 · 心静刀明</div>
+    <div class="intro-ink-line right"></div>
+  </div>
+
+  <div id="phaseCall" class="phase-call hidden" aria-hidden="true">始</div>
+
+  <div id="bottomHint" class="bottom-hint hidden">
+    <span><b>A D</b> 移步</span>
+    <span><b>J</b> 轻斩</span>
+    <span><b>K</b> 重斩·按住居合</span>
+    <span><b>Space / L</b> 弹反·按住招架</span>
+    <span><b>Shift</b> 瞬步</span>
+    <span><b>R</b> 重开</span>
+  </div>
+
+  <main id="titleScreen" class="overlay title-screen">
+    <div class="title-block">
+      <div class="title-eyebrow">宋墨武道 · 一击决胜</div>
+      <div class="title-heading-row">
+        <h1 class="game-title">墨刃</h1>
+        <div class="cinnabar-seal main-seal"><span>一擊</span><span>必決</span></div>
+      </div>
+      <p class="title-poem-line">刀未出鞘，心已分胜负。</p>
+      <button id="startBtn" class="brush-btn primary-btn" type="button">
+        <span class="btn-seal-dot"></span><span>开始对决</span><span class="btn-arrow">→</span>
+      </button>
+      <div class="title-keys" aria-label="键位提示">
+        <div><kbd>A</kbd><kbd>D</kbd><em>移步</em></div>
+        <div><kbd>J</kbd><em>轻斩</em><kbd>K</kbd><em>重斩 / 居合</em></div>
+        <div><kbd>Space</kbd><em>弹反 · 按住招架</em></div>
+        <div><kbd>Shift</kbd><em>瞬步</em></div>
+      </div>
+      <div class="chapter-strip" aria-label="三关">
+        <span><b>壹</b> 竹影浪人</span><i></i><span><b>贰</b> 雾隐双刀</span><i></i><span><b>叁</b> 孤峰剑圣</span>
+      </div>
+    </div>
+    <div class="vertical-inscription" aria-hidden="true">
+      <span>墨</span><span>尽</span><span>知</span><span>胜</span><span>负</span>
+    </div>
+  </main>
+
+  <section id="defeatScreen" class="overlay result-overlay hidden" aria-labelledby="defeatTitle">
+    <div class="result-sheet defeat-sheet">
+      <div class="result-enso" aria-hidden="true"></div>
+      <div class="result-kicker">刀 折 于 此</div>
+      <h2 id="defeatTitle" class="result-glyph">敗</h2>
+      <p id="defeatSub" class="result-desc">一念之差，生死已分。</p>
+      <div id="defeatStats" class="result-inline-stats"></div>
+      <div class="result-actions">
+        <button id="retryBtn" class="brush-btn primary-btn" type="button"><span class="btn-seal-dot"></span><span>再试此关</span><kbd>R</kbd></button>
+        <button id="defeatHomeBtn" class="brush-btn ghost-btn" type="button">归回卷首</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="victoryScreen" class="overlay result-overlay hidden" aria-labelledby="victoryTitle">
+    <div class="scroll-wrap">
+      <div class="scroll-roller left"></div>
+      <div class="scroll-paper">
+        <div class="scroll-top-row">
+          <span>墨刃手卷 · 三关尽破</span>
+          <div class="cinnabar-seal small-seal"><span>通關</span></div>
+        </div>
+        <h2 id="victoryTitle" class="victory-title">一击决胜</h2>
+        <p class="victory-sub">竹影已静，迷雾初散，孤峰只余风声。</p>
+        <div class="scroll-stats">
+          <div class="stat-cell"><span class="stat-label">总耗时</span><strong id="statTime">00:00.0</strong></div>
+          <div class="stat-cell"><span class="stat-label">精准弹反</span><strong id="statParries">0</strong></div>
+          <div class="stat-cell"><span class="stat-label">最大连击</span><strong id="statCombo">0</strong></div>
+          <div class="stat-cell"><span class="stat-label">无伤印记</span><strong id="statNoHit">0 / 3</strong></div>
+        </div>
+        <div id="noHitSeals" class="no-hit-seals"></div>
+        <div class="result-actions">
+          <button id="againBtn" class="brush-btn primary-btn" type="button"><span class="btn-seal-dot"></span><span>再战三关</span></button>
+          <button id="victoryHomeBtn" class="brush-btn ghost-btn" type="button">归回卷首</button>
+        </div>
+      </div>
+      <div class="scroll-roller right"></div>
+    </div>
+  </section>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

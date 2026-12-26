@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黑胶与爵士简史 · 可交互听觉博物馆</title>
+  <meta name="description" content="温润复古的黑胶唱片店与纸本画刊体验：可拖拽唱臂的黑胶唱机、程序化 WebAudio 四代爵士引擎、实时示波器与互动滚动简史。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231e1a16'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23594f43' stroke-width='0.75'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23b8681f'/%3E%3Ccircle cx='16' cy='16' r='1.6' fill='%23f2eadc'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-active-era="swing">
+  <!-- Subtle procedural paper grain overlay (generated locally, zero network) -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Top Editorial Masthead -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#hero" aria-label="返回首屏黑胶唱机">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18">
+            <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="12" cy="12" r="6.8" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.55"/>
+            <circle cx="12" cy="12" r="3.4" fill="var(--accent)"/>
+            <circle cx="12" cy="12" r="1" fill="var(--paper)"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>黑胶与爵士简史</strong>
+          <small>VINYL &amp; JAZZ ARCHIVE</small>
+        </span>
+      </a>
+
+      <nav class="era-nav" aria-label="年代章节导航">
+        <a href="#era-swing" data-nav-era="swing"><span class="nav-num">01</span><span class="nav-label">摇摆</span></a>
+        <a href="#era-bebop" data-nav-era="bebop"><span class="nav-num">02</span><span class="nav-label">比波普</span></a>
+        <a href="#era-modal" data-nav-era="modal"><span class="nav-num">03</span><span class="nav-label">冷与硬波普</span></a>
+        <a href="#era-fusion" data-nav-era="fusion"><span class="nav-num">04</span><span class="nav-label">融合</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="status-pill mono" id="header-status">STANDBY · 33⅓</span>
+        <button class="icon-btn" id="header-mute-btn" type="button" aria-label="切换静音" aria-pressed="false" title="静音 / 取消静音 (M)">
+          <span class="sound-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <!-- Progressive timeline growth rail -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO STAGE: Interactive Turntable ================= -->
+    <section class="hero-stage" id="hero" aria-label="黑胶唱机听觉台">
+      <div class="hero-grid">
+        <!-- Left Editorial & Console Column -->
+        <div class="hero-copy">
+          <div class="eyebrow mono">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="hero-catalog">CATALOG NO. SW-1934 · MONO</span>
+            <span class="sep">/</span>
+            <span>ISSUE 01—04</span>
+          </div>
+
+          <h1 class="hero-title">
+            黑胶与爵士简史
+            <span class="hero-subtitle">可交互听觉博物馆 · 1924—1978</span>
+          </h1>
+
+          <!-- Active Disc Dossier Line -->
+          <div class="dossier-strip" aria-live="polite">
+            <div class="dossier-cell dossier-title-cell">
+              <span class="label mono">NOW ON PLATTER</span>
+              <span class="value serif" id="meta-title">哈林摇摆之夜</span>
+              <span class="subvalue mono" id="meta-english">Harlem Stomp · Side A</span>
+            </div>
+            <div class="dossier-row">
+              <div class="dossier-cell">
+                <span class="label mono">ERA / CITY</span>
+                <span class="value mono" id="meta-year">1934 · Harlem</span>
+              </div>
+              <div class="dossier-cell">
+                <span class="label mono">KEY / MODE</span>
+                <span class="value mono" id="meta-key">B♭ Major</span>
+              </div>
+              <div class="dossier-cell">
+                <span class="label mono">TEMPO / METER</span>
+                <span class="value mono" id="meta-bpm">124 BPM · 4/4</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tactile Turntable Console -->
+          <div class="console-panel" role="group" aria-label="唱机控制台">
+            <div class="console-primary-row">
+              <button class="btn-play" id="btn-play" type="button" aria-pressed="false">
+                <span class="play-glyph" aria-hidden="true"></span>
+                <span id="btn-play-label">落针播放</span>
+              </button>
+
+              <div class="rpm-switch" role="group" aria-label="转速切换">
+                <button class="rpm-btn is-active" type="button" data-rpm="33" aria-pressed="true">33<span class="rpm-frac">⅓</span></button>
+                <button class="rpm-btn" type="button" data-rpm="45" aria-pressed="false">45</button>
+                <span class="rpm-unit mono">RPM</span>
+              </div>
+
+              <button class="toggle-chip mono" id="btn-crackle" type="button" aria-pressed="true" title="开关黑胶沙沙底噪与爆豆">
+                <span class="chip-led" aria-hidden="true"></span>
+                底噪
+              </button>
+
+              <button class="toggle-chip mono" id="btn-mute" type="button" aria-pressed="false" title="静音 (M)">
+                <span class="chip-led" aria-hidden="true"></span>
+                静音
+              </button>
+            </div>
+
+            <div class="console-secondary-row">
+              <label class="volume-control" for="volume-slider">
+                <span class="mono">GAIN</span>
+                <input id="volume-slider" type="range" min="0" max="100" value="72" aria-label="主音量" />
+                <span class="mono vol-readout" id="volume-readout">72%</span>
+              </label>
+
+              <div class="track-selector" role="group" aria-label="选择音轨槽位">
+                <button class="track-chip is-active" type="button" data-track="0">A1 主题</button>
+                <button class="track-chip" type="button" data-track="1">A2 独奏</button>
+                <button class="track-chip" type="button" data-track="2">A3 尾奏</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-Time WebAudio Visualizer -->
+          <div class="scope-frame" aria-label="实时 WebAudio 信号示波器">
+            <div class="scope-header mono">
+              <span>SIGNAL MONITOR · <span id="scope-mode-label">ANALYSER</span></span>
+              <span id="scope-readout">STANDBY · −∞ dB</span>
+            </div>
+            <canvas id="visualizer-canvas" width="520" height="78"></canvas>
+          </div>
+
+          <!-- 4 Era Quick-Pick Records -->
+          <div class="record-picker" role="tablist" aria-label="切换年代黑胶">
+            <button class="record-tab is-active" role="tab" aria-selected="true" data-era-pick="swing" type="button">
+              <span class="tab-swatch" style="--sw: #b8681f"></span>
+              <span class="tab-meta">
+                <strong class="mono">1920s–30s</strong>
+                <span>摇摆 Swing</span>
+              </span>
+            </button>
+            <button class="record-tab" role="tab" aria-selected="false" data-era-pick="bebop" type="button">
+              <span class="tab-swatch" style="--sw: #2e60b8"></span>
+              <span class="tab-meta">
+                <strong class="mono">1940s</strong>
+                <span>比波普 Bebop</span>
+              </span>
+            </button>
+            <button class="record-tab" role="tab" aria-selected="false" data-era-pick="modal" type="button">
+              <span class="tab-swatch" style="--sw: #3d6d8c"></span>
+              <span class="tab-meta">
+                <strong class="mono">1950s–60s</strong>
+                <span>冷与硬波普 Modal</span>
+              </span>
+            </button>
+            <button class="record-tab" role="tab" aria-selected="false" data-era-pick="fusion" type="button">
+              <span class="tab-swatch" style="--sw: #c5933c"></span>
+              <span class="tab-meta">
+                <strong class="mono">1970s</strong>
+                <span>融合 Fusion</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Hero Turntable Plinth -->
+        <div class="hero-turntable-wrap">
+          <div class="turntable-stage" id="turntable-stage" data-state="stopped" data-needle="parked">
+            <!-- Plinth hardware rendered by SVG + high-DPI Canvas vinyl disc inside -->
+            <div class="plinth-frame">
+              <div class="plinth-corner mono tl">MODEL HN-47</div>
+              <div class="plinth-corner mono tr">
+                <span class="pilot-lamp" id="pilot-lamp" aria-hidden="true"></span>
+                <span id="plinth-power-label">POWER</span>
+              </div>
+
+              <!-- Platter + Canvas Disc -->
+              <div class="platter-well" id="platter-well">
+                <canvas id="vinyl-canvas" width="900" height="900" aria-label="可点击选择音轨的黑胶唱片盘面"></canvas>
+                <!-- Subtle groove band hint badges rendered in SVG ring -->
+                <svg class="platter-overlay-svg" viewBox="0 0 500 500" aria-hidden="true">
+                  <g id="strobe-ring"></g>
+                </svg>
+              </div>
+
+              <!-- Articulated S-Tonearm SVG Overlay (interactive drag & drop) -->
+              <svg class="tonearm-svg" id="tonearm-svg" viewBox="0 0 600 500" aria-label="可拖拽的唱臂">
+                <defs>
+                  <linearGradient id="metal-chrome" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#8b8378"/>
+                    <stop offset="32%" stop-color="#e8e2d7"/>
+                    <stop offset="56%" stop-color="#fffaf0"/>
+                    <stop offset="82%" stop-color="#9e958a"/>
+                    <stop offset="100%" stop-color="#5c544b"/>
+                  </linearGradient>
+                  <linearGradient id="brass-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#e8cb8e"/>
+                    <stop offset="50%" stop-color="#b9893d"/>
+                    <stop offset="100%" stop-color="#6e4f1e"/>
+                  </linearGradient>
+                  <radialGradient id="gimbal-cap" cx="38%" cy="34%" r="68%">
+                    <stop offset="0%" stop-color="#6b635a"/>
+                    <stop offset="55%" stop-color="#2c2722"/>
+                    <stop offset="100%" stop-color="#14110e"/>
+                  </radialGradient>
+                  <filter id="arm-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feDropShadow dx="6" dy="11" stdDeviation="6" flood-color="#0d0905" flood-opacity="0.42"/>
+                  </filter>
+                </defs>
+
+                <!-- Arm rest post (cradles arm tube cleanly at θ=8° parked angle) -->
+                <g class="arm-rest" transform="translate(463, 355)">
+                  <circle cx="0" cy="0" r="14" fill="#231f1b" stroke="#6f655a" stroke-width="1.4"/>
+                  <path d="M-8,-6 L8,-6 L8,6 L4,6 L4,-2 L-4,-2 L-4,6 L-8,6 Z" fill="#8b7d6b"/>
+                </g>
+
+                <!-- Cueing lever indicator -->
+                <g class="cue-plate" transform="translate(502, 200)">
+                  <rect x="-10" y="-24" width="20" height="48" rx="4" fill="#1e1a16" stroke="#5a5046" stroke-width="1"/>
+                  <line x1="0" y1="-16" x2="0" y2="16" stroke="#473f36" stroke-width="2" stroke-linecap="round"/>
+                  <circle id="cue-knob" cx="0" cy="-12" r="5.5" fill="url(#brass-grad)"/>
+                  <text x="0" y="34" text-anchor="middle" font-size="8" fill="#8f8375" font-family="SFMono-Regular,Consolas,monospace">CUE</text>
+                </g>
+
+                <!-- Gimbal base plate -->
+                <g transform="translate(505, 118)">
+                  <circle cx="0" cy="0" r="56" fill="#241f1b" stroke="#574e44" stroke-width="1.4"/>
+                  <circle cx="0" cy="0" r="46" fill="none" stroke="#3b342d" stroke-width="1" stroke-dasharray="2 4"/>
+                  <circle cx="0" cy="0" r="32" fill="url(#gimbal-cap)" stroke="#7c7266" stroke-width="1"/>
+                  <!-- Anti-skate micro dial -->
+                  <circle cx="38" cy="24" r="10" fill="#1b1714" stroke="#766b5e" stroke-width="1"/>
+                  <line x1="38" y1="24" x2="43" y2="17" stroke="url(#brass-grad)" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
+
+                <!-- Rotating Tonearm Group (pivot at 505, 118) -->
+                <g id="tonearm-pivot" transform="translate(505, 118) rotate(24)" filter="url(#arm-shadow)">
+                  <!-- Rear Counterweight -->
+                  <rect x="-15" y="-58" width="30" height="32" rx="4" fill="#2f2924" stroke="#877b6e" stroke-width="1.2"/>
+                  <line x1="-15" y1="-44" x2="15" y2="-44" stroke="#b9893d" stroke-width="1.5"/>
+                  <rect x="-8" y="-26" width="16" height="14" rx="2" fill="#524a42"/>
+
+                  <!-- S-shaped arm tube -->
+                  <path d="M 0,-18 L 0,48 C 0,92 -24,118 -20,164 C -16,204 -4,228 -10,256"
+                        fill="none" stroke="url(#metal-chrome)" stroke-width="8.5" stroke-linecap="round"/>
+                  <path d="M 0,-18 L 0,48 C 0,92 -24,118 -20,164 C -16,204 -4,228 -10,256"
+                        fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+
+                  <!-- Headshell collar -->
+                  <rect x="-17" y="250" width="14" height="11" rx="2" fill="#26211c" stroke="#b9893d" stroke-width="1"/>
+
+                  <!-- Angled headshell & cartridge -->
+                  <g transform="translate(-10, 260) rotate(22)">
+                    <path d="M -11,0 L 11,0 L 13,34 L -13,34 Z" fill="#231e19" stroke="#7d7265" stroke-width="1.2"/>
+                    <line x1="-5" y1="8" x2="5" y2="8" stroke="#998b7b" stroke-width="1"/>
+                    <line x1="-5" y1="15" x2="5" y2="15" stroke="#998b7b" stroke-width="1"/>
+                    <!-- Finger lift -->
+                    <path d="M 11,10 L 24,6 L 26,9 L 11,16 Z" fill="url(#metal-chrome)"/>
+                    <!-- Cartridge & glowing brass stylus tip -->
+                    <rect x="-7" y="34" width="14" height="10" rx="1.5" fill="var(--accent)"/>
+                    <polygon points="-2,44 2,44 0,51" fill="#f7e2b2"/>
+                    <circle id="stylus-glow" cx="0" cy="51" r="2.2" fill="#ffe6a8" opacity="0.65"/>
+                  </g>
+
+                  <!-- Top gimbal cap -->
+                  <circle cx="0" cy="0" r="14" fill="#3a332d" stroke="#b0a496" stroke-width="1.2"/>
+                  <circle cx="0" cy="0" r="5" fill="url(#brass-grad)"/>
+                </g>
+
+                <!-- Invisible generous drag hit area attached dynamically via JS -->
+                <circle id="tonearm-drag-handle" cx="468" cy="378" r="46" fill="transparent" class="drag-handle"/>
+              </svg>
+            </div>
+
+            <!-- Seamless recessed plinth bottom telemetry bar (never collides with vinyl rim) -->
+            <div class="plinth-footer mono">
+              <span id="turntable-hint">点击音轨或拖拽唱臂落针</span>
+              <span class="groove-telemetry">
+                <span id="groove-track-label">TRACK A1</span>
+                <span class="sep">·</span>
+                <span id="groove-rpm-label">0.0 RPM</span>
+              </span>
+            </div>
+
+            <!-- Subtle scroll cue below plinth -->
+            <a class="scroll-cue mono" href="#timeline-intro">
+              <span>向下翻阅四代唱片档案</span>
+              <span class="cue-arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TIMELINE INTRODUCTION & AXIS ================= -->
+    <section class="timeline-intro" id="timeline-intro">
+      <div class="editorial-container">
+        <div class="intro-grid">
+          <div class="intro-label mono">CHRONOLOGY · 1924—1978</div>
+          <div class="intro-body">
+            <h2 class="serif">半个世纪的铜管、木贝斯与磁带颗粒</h2>
+            <p>爵士乐每一次审美转向，几乎都刻录在黑胶唱片沟槽密度的变化里。从 78 转虫胶时代的舞池大乐队，到 52 街地下室的高速即兴，再到 Van Gelder 录音室宽广的调式空间与电钢琴的电流质感——滚动浏览四个年代的唱片封套，随时可将任一章节的唱片放入首屏唱机试听，或点开和弦小档案直接拨奏当时的标志性色彩。</p>
+          </div>
+        </div>
+
+        <!-- Horizontal Interactive SVG Chronology Axis -->
+        <div class="axis-wrap" aria-label="爵士年代年表轴线">
+          <svg class="chronology-axis" viewBox="0 0 1000 108" id="chronology-axis">
+            <line x1="40" y1="54" x2="960" y2="54" class="axis-bg"/>
+            <line x1="40" y1="54" x2="960" y2="54" class="axis-active" id="axis-progress-line"/>
+
+            <!-- Year nodes -->
+            <g class="axis-node" data-jump="era-swing" transform="translate(110, 54)">
+              <circle r="7" fill="var(--paper)" stroke="#b8681f" stroke-width="2.5"/>
+              <text y="-20" text-anchor="middle" class="axis-year">1924—1939</text>
+              <text y="28" text-anchor="middle" class="axis-name">I · 摇摆时代</text>
+            </g>
+            <g class="axis-node" data-jump="era-bebop" transform="translate(380, 54)">
+              <circle r="7" fill="var(--paper)" stroke="#2e60b8" stroke-width="2.5"/>
+              <text y="-20" text-anchor="middle" class="axis-year">1940—1952</text>
+              <text y="28" text-anchor="middle" class="axis-name">II · 比波普</text>
+            </g>
+            <g class="axis-node" data-jump="era-modal" transform="translate(650, 54)">
+              <circle r="7" fill="var(--paper)" stroke="#3d6d8c" stroke-width="2.5"/>
+              <text y="-20" text-anchor="middle" class="axis-year">1953—1967</text>
+              <text y="28" text-anchor="middle" class="axis-name">III · 冷与硬波普</text>
+            </g>
+            <g class="axis-node" data-jump="era-fusion" transform="translate(895, 54)">
+              <circle r="7" fill="var(--paper)" stroke="#c5933c" stroke-width="2.5"/>
+              <text y="-20" text-anchor="middle" class="axis-year">1968—1978</text>
+              <text y="28" text-anchor="middle" class="axis-name">IV · 融合爵士</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOUR EDITORIAL CHAPTERS (injected by src/main.js from src/eras.js) ================= -->
+    <div id="chapters-root"></div>
+
+    <!-- ================= SYNTHESIS MATRIX & COLOPHON ================= -->
+    <section class="comparison-section" id="comparison">
+      <div class="editorial-container">
+        <div class="section-head">
+          <span class="mono section-kicker">INDEX · COMPARATIVE ANATOMY</span>
+          <h2 class="serif">四个年代的听觉基因对照</h2>
+        </div>
+        <div class="matrix-scroll">
+          <table class="comparison-table" id="comparison-table">
+            <thead>
+              <tr>
+                <th>年代与流派</th>
+                <th>典型速度 / 拍号</th>
+                <th>摇摆比例</th>
+                <th>核心和弦色彩</th>
+                <th>标志性乐队编制</th>
+                <th>试听</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-tbody"></tbody>
+          </table>
+        </div>
+
+        <footer class="colophon">
+          <div class="colophon-grid">
+            <div>
+              <span class="mono colophon-label">ABOUT THIS MUSEUM</span>
+              <p>《黑胶与爵士简史》是一座完全运行于浏览器本地的交互声音画刊。全部和弦进行、行走贝斯、镲片律动、黑胶沙沙底噪与落针爆豆声均由 WebAudio API 实时合成；所有唱片封套、中心标签、纸张颗粒与节奏图谱均由程序本地生成，未加载任何外部音频、图片或字体。</p>
+            </div>
+            <div>
+              <span class="mono colophon-label">SHORTCUTS</span>
+              <ul class="shortcut-list mono">
+                <li><kbd>Space</kbd> 落针播放 / 抬臂暂停</li>
+                <li><kbd>1</kbd>–<kbd>4</kbd> 切换四个年代唱片</li>
+                <li><kbd>R</kbd> 切换 33⅓ / 45 RPM</li>
+                <li><kbd>M</kbd> 静音 / 取消静音</li>
+              </ul>
+            </div>
+            <div>
+              <span class="mono colophon-label">EDITION NOTE</span>
+              <p class="mono edition-meta">
+                CATALOG: VJM-001<br />
+                ENGINE: WEBAUDIO SYNTH v1<br />
+                FORMAT: 33⅓ / 45 RPM ARCHIVE<br />
+                AUDIO: PROCEDURAL STEREO
+              </p>
+            </div>
+          </div>
+          <div class="colophon-bottom mono">
+            <span>© 听觉博物馆 · 本地数字珍藏版</span>
+            <a href="#hero">回到黑胶唱机 ↑</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= PERSISTENT MINI PLAYER BAR (revealed after scrolling past hero) ================= -->
+  <aside class="mini-player" id="mini-player" aria-label="底部迷你播放条" aria-hidden="true">
+    <div class="mini-inner">
+      <button class="mini-disc-btn" id="mini-top-btn" type="button" title="回到首屏唱机">
+        <span class="mini-disc" id="mini-disc"></span>
+        <span class="mini-info">
+          <strong class="serif" id="mini-title">哈林摇摆之夜</strong>
+          <small class="mono" id="mini-sub">1934 · B♭ Major · 33⅓ RPM</small>
+        </span>
+      </button>
+
+      <div class="mini-controls">
+        <button class="mini-btn" id="mini-prev-btn" type="button" aria-label="上一张唱片" title="上一张唱片">‹</button>
+        <button class="mini-btn mini-play-btn" id="mini-play-btn" type="button" aria-label="播放或暂停" aria-pressed="false">
+          <span class="play-glyph" aria-hidden="true"></span>
+        </button>
+        <button class="mini-btn" id="mini-next-btn" type="button" aria-label="下一张唱片" title="下一张唱片">›</button>
+        <button class="mini-btn mini-mute-btn mono" id="mini-mute-btn" type="button" aria-label="切换静音" aria-pressed="false">MUTE</button>
+      </div>
+    </div>
+  </aside>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

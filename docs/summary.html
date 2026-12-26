@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>StepCanvas 四大创意方向 · 五模型盲测摘要</title>
+<style>
+  :root { --bg:#f4efe6; --card:#fbf8f2; --ink:#1f1c18; --muted:#6c6358; --line:#ded5c7; --accent:#b83227; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Georgia","Noto Serif SC","Songti SC","STSong",serif; line-height:1.7; }
+  .wrap { max-width:1280px; margin:0 auto; padding:40px 24px 80px; }
+  a.back { display:inline-block; margin-bottom:20px; color:var(--accent); text-decoration:none; font-family:ui-monospace,Consolas,monospace; font-size:13px; }
+  h1 { font-size:32px; margin:0 0 12px; letter-spacing:0.02em; }
+  h2 { font-size:21px; margin:40px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+  h3 { font-size:17px; margin:24px 0 8px; }
+  blockquote { margin:14px 0; padding:12px 16px; background:var(--card); border-left:3px solid var(--accent); color:var(--muted); font-size:14px; }
+  code { font-family:ui-monospace,Consolas,monospace; font-size:12.5px; background:#ebe3d5; padding:1px 5px; border-radius:4px; }
+  .tbl-wrap { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:8px; margin:14px 0 24px; }
+  table { width:100%; border-collapse:collapse; font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size:12.5px; }
+  th, td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; white-space:nowrap; }
+  td:nth-child(9), td:nth-child(10) { white-space:normal; min-width:180px; }
+  th { background:#eee7da; font-weight:600; position:sticky; top:0; }
+  tr:last-child td { border-bottom:none; }
+  ul { padding-left:20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 返回作品对比展厅</a>
+  <h1>StepCanvas 四大创意方向 · 五模型盲测摘要</h1>
+<p>感谢团队之前开通 <code>step-canvas-internal</code> 权限。这几天我用它完整跑了一套横向测评，整理了一份使用反馈。</p>
+<p>截至目前，账号累计调用 1,175 次（成功 1,166 次），额度已用 141.09 / 2,000 元，算时间大概 12 月 29 日左右满 7 天。趁到期前把结果和问题同步给你们，也想问下是否方便帮忙延期，好继续把作品往深处打磨。</p>
+<p>---</p>
+<h3>一、测评方式</h3>
+<p>按 StepCanvas 官网的四个方向，我在离线隔离环境里让 5 个模型各做 4 个完整项目，共 20 份作品（同题提示词一字不差，零外链 CDN，本地预置 <code>three@0.172.0</code>，强制截图自检）。</p>
+<p>四道题目分别是：</p>
+<ul>
+<li><strong>Game</strong>：《墨刃 · 一击决胜》（2D 水墨武侠、三关首领、弹反处决、WebAudio）</li>
+<li><strong>3D</strong>：《E61 双锅炉意式咖啡机》（程序化 PBR、拆解动画、9 BAR 萃取、三套换肤）</li>
+<li><strong>Web</strong>：《黑胶与爵士简史》（四年代叙事、拖拽唱臂、变速变调、WebAudio 爵士合成）</li>
+<li><strong>Code2Video</strong>：《一颗水滴的旅程》（18 秒确定性渲染、16:9 / 9:16 独立重排、导出 MP4）</li>
+</ul>
+<p>全部 20 份作品统一打乱代号匿名盲评（主评委 <code>gemini-4-neon</code>；第一批额外做了静帧 + 实操交叉核对）。</p>
+<p>---</p>
+<h3>二、横向结果（仅列模型名）</h3>
+<div class='tbl-wrap'><table><thead><tr><th>模型</th><th>墨刃</th><th>咖啡机</th><th>黑胶</th><th>水滴</th><th>均分</th><th>耗时</th><th>总 Token</th><th>费用 (CNY)</th></tr></thead><tbody>
+<div class='tbl-wrap'><table><thead><tr><th><code>gemini-helium</code></th><th>74</th><th>85</th><th>73</th><th>73</th><th>76.25</th><th>41.8 min</th><th>11.17M</th><th>约 37.57</th></tr></thead><tbody>
+<div class='tbl-wrap'><table><thead><tr><th><code>deepseek-v4.1-flash-1214</code></th><th>50</th><th>77</th><th>85</th><th>83</th><th>73.75</th><th>209.8 min</th><th>215.10M</th><th>约 13.15–26.30</th></tr></thead><tbody>
+<tr><td><strong><code>step-canvas-internal</code></strong></td><td>47</td><td>38</td><td><strong>76</strong></td><td>37</td><td>49.50</td><td>92.9 min</td><td>20.76M</td><td><strong>实扣 26.01</strong></td></tr>
+</tbody></table>
+<p>*(注：前四项费用按公开单价及 <code>1 USD = 7.25 CNY</code> 估算，<code>step-canvas-internal</code> 为官方接口实扣。)*</p>
+<p>另外四个模型的简要印象：</p>
+<ul>
+<li><code>gemini-helium</code>：最稳的全能选手，四题都在 73 分以上、速度最快，但公开单价偏高。</li>
+<li><code>kimi-k3.2-flash</code>：2D 审美与游戏完成度最强（《墨刃》三评委全第一），<code>high</code> 档速度与性价比很好。</li>
+<li><code>deepseek-v4.1-flash-1214</code>：后三题均分最高（Web 与视频双第一），但串行碎步偏多，缓存 Token 滚到 215M。</li>
+<li><code>kimi-k3.1-pro</code>：代码克制、页面干净，但吞吐偏慢，复杂 3D 和视频容易缩水。</li>
+</ul>
+<p>---</p>
+<h3>三、<code>step-canvas-internal</code> 擅长的地方</h3>
+<p>1. <strong>Web 编辑排版与克制感</strong>  </p>
+<p>   《黑胶与爵士简史》拿到第 2 名（76 分），暖纸底色、衬线标题和控制台比例耐看，移动首屏是 5 家里最完整的；《咖啡机》右侧操作面板也像一份干净的产品手册。</p>
+<p>2. <strong>轻量化性能与工程意识</strong>  </p>
+<p>   《黑胶》桌面端 109.1 FPS，《水滴》165.8 FPS；《咖啡机》主动做静态合批把 draw calls 从 384 降到 159；《水滴》还自写了跨帧 SHA-256 确定性校验。4 份作品全零控制台报错、零页面报错。</p>
+<p>3. <strong>延迟稳定与上下文控制</strong>  </p>
+<p>   TTFT 中位 3.33s、P95 6.96s，流式输出中位 175 tok/s，平均上下文 79K（峰值 138K），比较稳。</p>
+<p>---</p>
+<h3>四、遇到的问题与改进空间</h3>
+<p>1. <strong>多图长对话 503</strong>  </p>
+<p>   《墨刃》累积约 15 张 700 KB 截图后连续 3 次返回 503（期间 <code>/v1/models</code> 始终 200），清空历史图片重开上下文后 1 分钟内恢复。trace id：</p>
+<p>   - <code>58ab62dd626a162252ff2bcd464614aa</code></p>
+<p>   - <code>cfe8f7338af638941ad57c8a41ba100f</code></p>
+<p>   - <code>a761e8128e5c37d239b62635d8d34935</code></p>
+<p>2. <strong>2D / 3D 程序化造型与结构常识</strong>  </p>
+<p>   《墨刃》人物关节偏木偶感、右侧枯枝画成两个叉；《咖啡机》标题写双锅炉，拆解后实际只建了单锅炉，杯口和手柄附近也有局部穿插。</p>
+<p>3. <strong>视觉自检仍有漏网细节</strong>  </p>
+<p>   《墨刃》右上印章盖住静音字、开场标题压人；《黑胶》导语把“聆听”写成“听话”、切章吸顶栏下移、迷你条压住卡片；《水滴》落版标语在 16:9 和 9:16 均被截成“一滴之中，见山氵”。</p>
+<p>---</p>
+<h3>五、个人判断与下一步打算</h3>
+<p>整体看下来，<code>step-canvas-internal</code> 目前更像“擅长前端排版与轻量化工程的专才”。4 份实扣 26.01 元（约 6.50 元/题），做 Web 展示页和交互手册已经很实用；如果后续把两件事补上——<strong>收尾阶段盯紧文字截断/错字/重叠/标题与实物一致性检查</strong>、以及<strong>多图长会话自动压缩或清理旧图</strong>——成品率会明显上一个台阶。</p>
+<p>如果方便延期，二期我想顺着它最强的 Web 交互叙事方向，选一个主题做 V1 → V3 深度打磨，也会试试接 Blender / 外部素材 + Three.js 或 FFmpeg 出片的工作流。</p>
+<p>*(附件里先放了 5 张对照截图。如需完整在线试玩对比、全部源码或 <code>step-canvas-internal</code> 的脱敏开发记录，我也可以部署到 GitHub Pages 发链接给你们直接点开看。)*</p>
+<p>辛苦团队，感谢！</p>
+<p>[USER]  </p>
+<p>2026-12-26</p>
+</div>
+</body>
+</html>

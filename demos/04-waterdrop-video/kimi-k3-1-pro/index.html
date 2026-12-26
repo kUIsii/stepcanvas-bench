@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dce5ea">
+  <title>露生 DEWBORN — 一颗水滴的 18 秒旅程</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="film" aria-label="露生，一颗水滴的十八秒旅程">
+    <canvas id="scene" role="img" aria-label="从叶尖凝结到归于静水，一颗水滴的旅程"></canvas>
+
+    <header class="film-header chrome">
+      <a class="identity" href="#" aria-label="露生，回到片头">
+        <svg class="identity-mark" viewBox="0 0 28 32" fill="none" aria-hidden="true"><path d="M14 2C11 8 4 14 4 21a10 10 0 0 0 20 0C24 14 17 8 14 2Z" stroke="currentColor" stroke-width="1.2"/><path d="M9 21c0 3 2 5 5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <span class="identity-name">露生</span><span class="identity-latin">DEWBORN</span>
+      </a>
+      <div class="film-note"><span class="status-dot"></span> A STUDY OF WATER <span class="note-divider">/</span> NO. 001</div>
+    </header>
+
+    <div class="side-note chrome" aria-hidden="true">NATURE, DISTILLED.</div>
+
+    <section id="player-controls" class="player-controls chrome" aria-label="影片播放控制">
+      <nav class="chapters" aria-label="四幕快捷跳转">
+        <button class="chapter active" data-time="0"><span>01</span> 凝结<i></i></button>
+        <button class="chapter" data-time="4.5"><span>02</span> 坠落<i></i></button>
+        <button class="chapter" data-time="9"><span>03</span> 归海<i></i></button>
+        <button class="chapter" data-time="13.5"><span>04</span> 露生<i></i></button>
+      </nav>
+      <div class="seek-row">
+        <span id="elapsed" class="timecode">00:00.00</span>
+        <input id="seek" type="range" min="0" max="18" step="0.01" value="0" aria-label="影片进度">
+        <span class="timecode duration">00:18.00</span>
+      </div>
+      <div class="control-row">
+        <div class="control-group">
+          <button id="play" class="icon-button play-button" aria-label="播放" title="播放 / 暂停（空格）">
+            <svg id="play-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 4 9 6-9 6V4Z" fill="currentColor"/></svg>
+          </button>
+          <button id="mute" class="icon-button" aria-label="开启声音" aria-pressed="true" title="静音开关">
+            <svg id="sound-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 5 5 9H2v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path class="sound-off" d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path class="sound-on" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </button>
+          <span class="control-caption">一颗水滴的旅程</span>
+        </div>
+        <div class="control-group control-group-right">
+          <button id="speed" class="text-button" aria-label="切换播放速度" title="播放速度">1×</button>
+          <span class="separator"></span>
+          <div class="aspect-switch" role="group" aria-label="画幅比例">
+            <button class="aspect active" data-aspect="16:9" aria-pressed="true">16:9</button>
+            <button class="aspect" data-aspect="9:16" aria-pressed="false">9:16</button>
+          </div>
+          <span class="separator"></span>
+          <button id="collapse-controls" class="text-button collapse-button" title="收起控制栏">收起 <span>⌄</span></button>
+        </div>
+      </div>
+    </section>
+    <button id="show-controls" class="show-controls chrome" aria-label="显示播放控制" title="显示播放控制">⌃</button>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

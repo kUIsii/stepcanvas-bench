@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#efe8da" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23efe8da'/%3E%3Cpath d='M14 48 47 13 38 49 20 40Z' fill='%231b1b1e'/%3E%3Crect x='43' y='40' width='13' height='16' fill='%23b83227'/%3E%3C/svg%3E" />
+    <title>墨刃 · 一击决胜</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="game" aria-label="墨刃水墨武侠对战画面"></canvas>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="screen-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <button id="muteBtn" class="mute-button" type="button" aria-label="切换静音">
+      <span class="mute-glyph">声</span><span id="muteText">开</span>
+    </button>
+
+    <section id="titleScreen" class="screen title-screen">
+      <div class="title-copy">
+        <p class="eyebrow">宋明淡彩 · 武侠试合</p>
+        <div class="title-row">
+          <h1>墨刃</h1>
+          <span class="title-seal">一撃</span>
+        </div>
+        <p class="subtitle">一 击 决 胜</p>
+        <button id="startBtn" class="ink-button" type="button">开始对决</button>
+        <p class="title-hint"><span>A / D</span> 移步　<span>J</span> 轻斩　<span>K</span> 居合　<span>空格</span> 弹反</p>
+      </div>
+      <p class="title-vertical">心静 · 刃疾</p>
+      <p class="title-foot">竹影 / 雾隐 / 孤峰</p>
+    </section>
+
+    <section id="hud" class="hud" hidden aria-label="对战状态">
+      <div class="hud-side hud-player">
+        <div class="hud-name"><span class="name-seal">無</span><span>无名</span></div>
+        <div class="stance-track"><div id="playerPosture" class="stance-fill"></div><i class="stance-danger"></i></div>
+        <div class="health-track"><div id="playerHealth" class="health-fill"></div></div>
+      </div>
+      <div class="hud-stage">
+        <span id="stageNumeral">壹</span>
+        <small id="stageName">竹影浪人</small>
+      </div>
+      <div class="hud-side hud-boss">
+        <div class="hud-name"><span id="bossName">竹影浪人</span><span class="name-seal boss-seal">刃</span></div>
+        <div class="stance-track"><div id="bossPosture" class="stance-fill"></div><i class="stance-danger"></i></div>
+        <div class="health-track"><div id="bossHealth" class="health-fill"></div></div>
+      </div>
+      <div id="combo" class="combo" hidden></div>
+    </section>
+
+    <div id="prompt" class="prompt" hidden></div>
+
+    <section id="intro" class="intro" hidden>
+      <div class="intro-rule"></div>
+      <p id="introEpithet">一刀一息，来去皆诚</p>
+      <h2 id="introTitle">壹 · 竹影浪人</h2>
+      <p id="introLine">竹影横斜，试刃先问心。</p>
+    </section>
+
+    <section id="defeatScreen" class="screen result-screen defeat-screen" hidden>
+      <div class="defeat-mark">敗</div>
+      <p class="result-kicker">胜负只在一念</p>
+      <h2>此刃未决</h2>
+      <p id="defeatCopy">收势，再问一次破绽。</p>
+      <button id="retryBtn" class="ink-button" type="button">重试此关 <span>R</span></button>
+    </section>
+
+    <section id="victoryScreen" class="screen result-screen victory-screen" hidden>
+      <div class="scroll">
+        <i class="scroll-rod rod-top"></i>
+        <div class="scroll-head">
+          <span class="scroll-seal">通</span>
+          <p>三关已过 · 墨尽刃止</p>
+          <h2>一 撃 通 関</h2>
+        </div>
+        <div class="scroll-stats">
+          <div><small>总耗时</small><strong id="statTime">00:00.00</strong></div>
+          <div><small>精准弹反</small><strong id="statParry">0</strong></div>
+          <div><small>最大连击</small><strong id="statCombo">0</strong></div>
+          <div><small>无伤印记</small><strong id="statFlawless">未得</strong></div>
+        </div>
+        <p id="victoryCopy">竹影、雾隐、孤峰，皆已留墨。</p>
+        <button id="againBtn" class="ink-button" type="button">再战</button>
+        <i class="scroll-rod rod-bottom"></i>
+      </div>
+    </section>
+
+    <div id="controls" class="controls" hidden>
+      <span><b>A D</b> 移步</span><i></i><span><b>J</b> 轻斩</span><i></i><span><b>K</b> 蓄势重斩</span><i></i><span><b>空格 / L</b> 弹反 · 长按格挡</span><i></i><span><b>Shift</b> 瞬步</span>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

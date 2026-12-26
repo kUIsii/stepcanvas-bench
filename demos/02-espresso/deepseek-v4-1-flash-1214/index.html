@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIRA 61 · 意式咖啡机三维交互拆解展厅</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232d2019'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='26' font-style='italic' text-anchor='middle' fill='%23f0d59f'%3E61%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../../shared/three/build/three.module.js",
+        "three/addons/": "../../../shared/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="LIRA 61 意式咖啡机三维交互展厅"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="brand">
+      <div class="brand-mark" aria-hidden="true"><span>61</span></div>
+      <div class="brand-copy">
+        <div class="kicker">MILANO <i></i> DAL 1961 <i></i> ESPRESSO ATELIER</div>
+        <h1>LIRA <em>61</em></h1>
+        <p class="tagline">意式咖啡机 · 三维交互拆解展厅</p>
+        <p class="brand-sub">E61 双锅炉半自动 · 手工金属与胡桃木的机械美学</p>
+      </div>
+    </header>
+
+    <aside class="side-stack" aria-label="拆解与配色控制">
+      <section class="panel explode-panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="eyebrow">ESPLOSO</span><span class="cn">拆解视图</span></div>
+          <span id="explodeValue" class="value">0%</span>
+        </div>
+        <div class="slider-wrap">
+          <input id="explodeSlider" type="range" min="0" max="100" step="1" value="0" aria-label="拆解比例" />
+          <div class="slider-ticks"><span>装配</span><span>分离</span></div>
+        </div>
+        <button id="explodeBtn" class="btn btn-dark btn-block" type="button">
+          <span class="btn-glyph" aria-hidden="true">◇</span>
+          <span id="explodeBtnText">一键拆解</span>
+        </button>
+        <p class="panel-note">沿工程轴向分离 18 个部件 · 拆解后点击编号查看说明</p>
+      </section>
+
+      <section class="panel skin-panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="eyebrow">FINITURE</span><span class="cn">外观配色</span></div>
+        </div>
+        <div class="skin-list" id="skinList" role="radiogroup" aria-label="外观配色">
+          <button class="skin-option is-active" type="button" data-skin="argento" role="radio" aria-checked="true">
+            <span class="swatch swatch-argento" aria-hidden="true"></span>
+            <span class="skin-text"><b>拉丝银 × 胡桃木</b><small>Acciaio Spazzolato</small></span>
+            <span class="skin-check" aria-hidden="true"></span>
+          </button>
+          <button class="skin-option" type="button" data-skin="notte" role="radio" aria-checked="false">
+            <span class="swatch swatch-notte" aria-hidden="true"></span>
+            <span class="skin-text"><b>哑光黑 × 黄铜</b><small>Noce Notte · Ottone</small></span>
+            <span class="skin-check" aria-hidden="true"></span>
+          </button>
+          <button class="skin-option" type="button" data-skin="crema" role="radio" aria-checked="false">
+            <span class="swatch swatch-crema" aria-hidden="true"></span>
+            <span class="skin-text"><b>奶油白 × 深橡木</b><small>Crema · Quercia Scura</small></span>
+            <span class="skin-check" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <aside id="infoCard" class="info-card is-hidden" aria-live="polite" aria-label="零件说明">
+      <button id="infoClose" class="info-close" type="button" aria-label="关闭说明">×</button>
+      <div class="info-top">
+        <span id="infoIndex" class="info-index">01</span>
+        <span id="infoIt" class="info-it">Pannello Laterale</span>
+      </div>
+      <h2 id="infoTitle">拉丝不锈钢侧板</h2>
+      <dl class="info-list">
+        <div><dt>材质</dt><dd id="infoMaterial"></dd></div>
+        <div><dt>功用</dt><dd id="infoFunction"></dd></div>
+        <div><dt>工艺</dt><dd id="infoProcess"></dd></div>
+      </dl>
+    </aside>
+
+    <div id="hotspots" class="hotspots" aria-label="拆解部件标注"></div>
+
+    <footer class="dock" aria-label="视角与萃取控制">
+      <div class="dock-group cameras" id="cameraPresets" role="group" aria-label="预设机位">
+        <button class="cam-btn is-active" type="button" data-view="hero"><i>01</i><span>主视角</span></button>
+        <button class="cam-btn" type="button" data-view="group"><i>02</i><span>冲煮头</span></button>
+        <button class="cam-btn" type="button" data-view="gauge"><i>03</i><span>压力表</span></button>
+        <button class="cam-btn" type="button" data-view="exploded"><i>04</i><span>拆解全景</span></button>
+        <button class="cam-btn" type="button" data-view="top"><i>05</i><span>温杯区</span></button>
+      </div>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <div class="dock-group actions">
+        <button id="brewBtn" class="btn btn-primary" type="button">
+          <span class="brew-led" aria-hidden="true"></span>
+          <span id="brewBtnText">开始萃取</span>
+        </button>
+        <button id="steamBtn" class="btn btn-ghost" type="button" aria-pressed="false">
+          <span class="steam-glyph" aria-hidden="true"></span>
+          <span>蒸汽</span>
+        </button>
+      </div>
+    </footer>
+
+    <div class="hint" aria-hidden="true">拖拽旋转 · 滚轮缩放 · 右键平移 · 点击部件查看说明</div>
+
+    <div id="loading" class="loading">
+      <div class="loading-inner">
+        <div class="loading-kicker">LIRA 61 · MILANO</div>
+        <div class="loading-title">正在布置意式工业影棚</div>
+        <div class="loading-bar"><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

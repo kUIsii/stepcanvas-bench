@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eee9dc">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23272822'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23a94230'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23eee9dc'/%3E%3C/svg%3E">
+  <title>黑胶与爵士简史 — 可交互听觉博物馆</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper-noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="回到博物馆入口">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>黑胶档案馆<small>THE VINYL ARCHIVE</small></span>
+    </a>
+    <nav class="chapter-nav" aria-label="爵士年代导航">
+      <button data-era-link="0"><span>01</span> 摇摆时代</button>
+      <button data-era-link="1"><span>02</span> 比波普</button>
+      <button data-era-link="2"><span>03</span> 冷爵士与硬波普</button>
+      <button data-era-link="3"><span>04</span> 融合爵士</button>
+    </nav>
+    <button class="sound-pill" id="sound-top" aria-label="切换静音"><span class="sound-bars"><i></i><i></i><i></i></span><span id="sound-top-label">声音已就绪</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="tiny-rule"></span> 可交互听觉博物馆 <span class="edition">VOL. 01 — 1970</span></div>
+        <h1 id="hero-title">黑胶里的<br><em>爵士简史。</em></h1>
+        <p class="hero-deck">放下唱针，让时间开始转动。<br>从摇摆舞池到电气浪潮，听见一百年间的自由。</p>
+        <div class="hero-meta"><span>四个年代</span><i></i><span>四种声音</span><i></i><span>一张会呼吸的唱片</span></div>
+        <div class="hero-cta-row">
+          <button class="listen-button" id="listen-button"><span class="play-triangle" aria-hidden="true"></span><span id="listen-label">开始聆听</span><small>建议佩戴耳机</small></button>
+          <a class="explore-link" href="#chapters">向下探索 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-footnote"><span class="hand-note">不必懂乐理，<br>只要跟着感觉走。</span><svg viewBox="0 0 90 55" aria-hidden="true"><path d="M5 8 C28 10 8 44 41 42 S75 26 79 40 M68 34 L79 40 L72 50"/></svg></div>
+      </div>
+
+      <div class="player-stage" id="player-stage">
+        <div class="now-caption"><span id="era-caption">SIDE A · 1920s—30s</span><span class="live-indicator"><i></i> LIVE SYNTHESIS</span></div>
+        <div class="turntable-wrap">
+          <div class="record-sleeve" id="record-sleeve" aria-hidden="true"><span>BLUE<br>HOUR</span><small>JAZZ SESSIONS<br>1920—1970</small></div>
+          <svg class="turntable" id="turntable-svg" viewBox="0 0 600 470" role="group" aria-label="可交互黑胶唱机，拖动唱臂落针或切换唱片音轨">
+            <defs>
+              <linearGradient id="deck" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35332d"/><stop offset="1" stop-color="#1c1d1b"/></linearGradient>
+              <radialGradient id="vinyl"><stop offset="0" stop-color="#181816"/><stop offset=".4" stop-color="#0c0d0d"/><stop offset=".7" stop-color="#252623"/><stop offset="1" stop-color="#090a0a"/></radialGradient>
+              <linearGradient id="record-shine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8baa9" stop-opacity=".15"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#b8baa9" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="arm-metal"><stop stop-color="#e1d8bd"/><stop offset=".5" stop-color="#77766c"/><stop offset="1" stop-color="#d4c9ac"/></linearGradient>
+              <pattern id="deck-lines" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4H4" stroke="#fff" stroke-opacity=".018"/></pattern>
+              <filter id="vinyl-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="5" dy="12" stdDeviation="10" flood-opacity=".4"/></filter>
+            </defs>
+            <rect x="18" y="14" width="564" height="432" rx="8" fill="#141511" opacity=".17" transform="translate(0 8)"/>
+            <rect x="18" y="14" width="564" height="432" rx="7" fill="url(#deck)"/>
+            <rect x="18" y="14" width="564" height="432" rx="7" fill="url(#deck-lines)"/>
+            <path d="M25 443H575" stroke="#c0ad80" stroke-opacity=".28"/>
+            <text x="39" y="425" fill="#c8c2af" font-size="8" font-family="monospace" letter-spacing="2">ARCHIVE  •  STEREO TURNTABLE</text>
+            <circle cx="49" cy="45" r="5" fill="#aaa38b"/><path d="M46 45h6" stroke="#3c3d34"/>
+            <circle cx="549" cy="415" r="5" fill="#aaa38b"/><path d="M546 415h6" stroke="#3c3d34"/>
+            <g id="record-group" filter="url(#vinyl-shadow)">
+              <circle cx="262" cy="228" r="180" fill="#090a09"/>
+              <g id="record-rotator">
+                <circle cx="262" cy="228" r="177" fill="url(#vinyl)" stroke="#4d4d42" stroke-width=".6"/>
+                <g id="grooves"></g>
+                <path d="M130 104 A177 177 0 0 1 408 110 L324 190 A82 82 0 0 0 221 165Z" fill="url(#record-shine)"/>
+                <path d="M390 352 A177 177 0 0 1 117 338 L207 280 A81 81 0 0 0 306 293Z" fill="url(#record-shine)" opacity=".7"/>
+                <circle cx="262" cy="228" r="63" id="label-color" fill="#b84932"/>
+                <circle cx="262" cy="228" r="59" fill="none" stroke="#f0d6a0" stroke-opacity=".4" stroke-width=".6"/>
+                <circle cx="262" cy="228" r="46" fill="none" stroke="#f0d6a0" stroke-opacity=".35" stroke-width=".6"/>
+                <text x="262" y="190" text-anchor="middle" fill="#f5e6c8" font-size="7" font-family="monospace" letter-spacing="2">THE VINYL ARCHIVE</text>
+                <text id="label-era" x="262" y="214" text-anchor="middle" fill="#fff1d1" font-size="14" font-family="Georgia,serif" font-style="italic">Swing Era</text>
+                <text id="label-track" x="262" y="231" text-anchor="middle" fill="#fff1d1" font-size="8" font-family="monospace">AFTER HOURS</text>
+                <text id="label-key" x="262" y="246" text-anchor="middle" fill="#fff1d1" font-size="7" font-family="monospace">B♭ · 128 BPM</text>
+                <path d="M236 258H288" stroke="#f0d6a0" stroke-opacity=".45"/>
+                <text id="label-side" x="262" y="269" text-anchor="middle" fill="#f5e6c8" font-size="6" font-family="monospace" letter-spacing="1">SIDE A · STEREO · 33⅓</text>
+                <circle cx="262" cy="228" r="3.4" fill="#d4cdb7"/><circle cx="262" cy="228" r="1.2" fill="#3f3c31"/>
+              </g>
+            </g>
+            <g class="track-zones" id="track-zones">
+              <circle data-track="0" cx="262" cy="228" r="158"/><circle data-track="1" cx="262" cy="228" r="130"/><circle data-track="2" cx="262" cy="228" r="101"/>
+            </g>
+            <g class="arm-assembly" id="tonearm" tabindex="0" role="slider" aria-label="唱臂位置" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
+              <circle cx="492" cy="93" r="38" fill="#141513" stroke="#696857"/>
+              <circle cx="492" cy="93" r="28" fill="#37382f" stroke="#8d8872" stroke-width=".7"/>
+              <circle cx="492" cy="93" r="17" fill="url(#arm-metal)"/>
+              <g id="arm-moving">
+                <path d="M492 94 L491 116 Q489 138 477 158 L399 316" fill="none" stroke="#080a08" stroke-opacity=".5" stroke-width="10" transform="translate(3 4)"/>
+                <path d="M492 94 L491 116 Q489 138 477 158 L399 316" fill="none" stroke="url(#arm-metal)" stroke-width="7" stroke-linecap="round"/>
+                <path d="M399 312l-17 31 18 9 13-31z" fill="#c7bc9e"/>
+                <path d="M386 336l17 9-3 7-17-9z" fill="#b94c34"/>
+                <path d="M390 349l-4 10" stroke="#d5c8a5" stroke-width="1.5"/>
+                <circle class="arm-grip" cx="399" cy="323" r="20" fill="transparent"/>
+              </g>
+              <circle cx="492" cy="93" r="6" fill="#161713"/><path d="M487 93h10" stroke="#a9a089"/>
+            </g>
+            <g id="speed-light"><circle cx="516" cy="381" r="4" fill="#aa4935"/><circle cx="516" cy="381" r="8" fill="none" stroke="#aa4935" stroke-opacity=".2"/></g>
+            <text x="487" y="403" fill="#a5a18d" font-size="7" font-family="monospace" letter-spacing="1.2">QUARTZ LOCK</text>
+            <path d="M37 376h19M37 381h19" stroke="#a9a28b" stroke-width="1"/>
+            <text x="36" y="399" fill="#a5a18d" font-size="7" font-family="monospace">START / STOP</text>
+          </svg>
+          <span class="turntable-note">拖动唱臂，选择一道音轨 <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="player-controls">
+          <button class="round-play" id="play-button" aria-label="播放或暂停"><span class="play-triangle"></span></button>
+          <div class="track-info"><span id="track-title">午夜之后的摇摆</span><small id="track-subtitle">AFTER HOURS · 1920s—30s</small></div>
+          <div class="rpm-switch" aria-label="转速"><button class="active" data-rpm="33">33⅓</button><button data-rpm="45">45</button><span>RPM</span></div>
+        </div>
+      </div>
+      <div class="hero-index"><span>EST.</span><strong>1920</strong><span>声音不会老去，<br>只是等待下一次转动。</span></div>
+    </section>
+
+    <section class="listening-strip" aria-label="声音控制与可视化">
+      <div class="strip-intro"><span class="section-number">♪</span><div>此刻的声音<small>纯 WebAudio 实时合成</small></div></div>
+      <div class="visualizer-wrap"><canvas id="visualizer" width="700" height="76" aria-label="实时音频频谱"></canvas><span class="viz-label">L</span><span class="viz-label right">R</span></div>
+      <div class="sound-controls">
+        <button id="noise-toggle" class="text-toggle active" aria-pressed="true"><i></i> 黑胶底噪</button>
+        <label class="volume-label" for="volume">音量 <input id="volume" type="range" min="0" max="100" value="58" aria-label="主音量"></label>
+        <button class="mute-button" id="mute-button" aria-label="静音" aria-pressed="false">♪</button>
+      </div>
+    </section>
+
+    <section class="manifesto">
+      <span class="vertical-caption">A BRIEF HISTORY OF JAZZ</span>
+      <div class="manifesto-top"><span class="eyebrow">01 / 聆听历史</span><span class="mono">FOUR ERAS. COUNTLESS REVOLUTIONS.</span></div>
+      <h2>爵士不是博物馆里的标本。<br>它是每一个<em>“此时此刻”</em>。</h2>
+      <div class="manifesto-bottom"><p>从集体即兴到和声革命，从舞池的身体到街头的电流。<br>沿着唱片上的纹路，我们拣起四个改变音乐的瞬间。</p><div class="record-key"><span class="mini-record"></span><span>点击年代即可换碟<br><small>每一次选择，都有新的声音。</small></span></div></div>
+    </section>
+
+    <section id="chapters" class="chapters" aria-label="爵士年代章节">
+      <div class="chapters-heading"><span class="eyebrow">02 / 年代选集</span><h2>四段历史，<br>四种自由。</h2><div class="timeline-key"><span>1920</span><i></i><span>1970</span></div></div>
+      <div id="era-list" class="era-list"></div>
+    </section>
+
+    <section class="anatomy" id="anatomy">
+      <div class="anatomy-heading"><span class="eyebrow">03 / 一曲如何发生</span><h2>听见那些，<br><em>藏在律动里的细节。</em></h2><p>爵士是一种对话。每种乐器既保留自己的声音，<br>也为另一个声音留下空间。</p></div>
+      <div class="instrument-grid">
+        <button class="instrument-card" data-instrument="bass"><span class="instrument-number">I.</span><svg viewBox="0 0 120 150" aria-hidden="true"><path d="M63 8v55M59 9v55M58 65C44 59 37 73 44 85c-15 11-12 39 9 43 21 9 43-3 40-24-1-11-8-16-15-18 9-13 3-25-9-22M62 64l-5 59M66 64l-3 59M48 117h31"/><circle cx="58" cy="9" r="3"/><circle cx="68" cy="11" r="3"/></svg><div><h3>Walking Bass</h3><p>一步一步，给和声铺路。</p><small>低音提琴 / 四分音符行走</small></div><span class="card-plus">+</span></button>
+        <button class="instrument-card" data-instrument="ride"><span class="instrument-number">II.</span><svg viewBox="0 0 120 150" aria-hidden="true"><path d="M18 62Q58 30 100 62Q61 78 18 62ZM60 64v68M40 134l20-16 20 16M30 136h62M57 46h7M60 47v13"/><ellipse cx="60" cy="64" rx="5" ry="2"/></svg><div><h3>Swing Ride</h3><p>摇晃，但从不失去重心。</p><small> ride 镲 / 切分与附点</small></div><span class="card-plus">+</span></button>
+        <button class="instrument-card" data-instrument="piano"><span class="instrument-number">III.</span><svg viewBox="0 0 120 150" aria-hidden="true"><path d="M19 33h83v83H19zM19 86h83M36 86v30M52 86v30M69 86v30M85 86v30M31 33v36h14V33M60 33v36h14V33M88 33v36h14V33M33 27h57"/></svg><div><h3>Voicings</h3><p>和弦之间，也有留白。</p><small>钢琴 / 延伸音与色彩</small></div><span class="card-plus">+</span></button>
+      </div>
+    </section>
+
+    <section class="colophon">
+      <div class="colophon-record" aria-hidden="true"><div><span>KEEP<br>THE RECORD<br><em>TURNING.</em></span></div></div>
+      <div class="colophon-copy"><span class="eyebrow">04 / 唱片仍在转动</span><h2>历史到此，<br>即兴未完。</h2><p>每一次重放，都会和上次略有不同。<br>就像爵士——在熟悉的变化里，寻找新的答案。</p><a href="#top" class="back-top">再听一面 <span>↗</span></a><small class="synthesis-note">本馆全部音乐由浏览器实时合成，无预制音频。<br>为声音艺术与那些勇敢的即兴者而作。</small></div>
+      <div class="colophon-side"><span>THE VINYL ARCHIVE</span><span>EST. 1920 / PLAYED FOREVER</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>黑胶与爵士简史 © 2026</span><span>DESIGNED TO BE HEARD, NOT JUST SEEN.</span><span>33⅓ REVOLUTIONS PER MINUTE</span></footer>
+
+  <div class="mini-player" id="mini-player" aria-label="迷你播放条">
+    <span class="mini-vinyl" id="mini-vinyl"></span>
+    <div class="mini-track"><strong id="mini-title">午夜之后的摇摆</strong><small id="mini-era">SWING · 1920s—30s</small></div>
+    <button id="mini-prev" aria-label="上一张年代唱片">←</button>
+    <button class="mini-play" id="mini-play" aria-label="播放或暂停"><span class="play-triangle"></span></button>
+    <button id="mini-next" aria-label="下一张年代唱片">→</button>
+    <span class="mini-divider"></span>
+    <button id="mini-mute" aria-label="切换静音">♪</button>
+    <a href="#top" class="mini-up" aria-label="回到唱机">↑</a>
+  </div>
+
+  <dialog id="archive-dialog" class="archive-dialog"><button id="dialog-close" class="dialog-close" aria-label="关闭档案">×</button><div id="dialog-content"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

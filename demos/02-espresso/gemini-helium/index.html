@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BELLINI E61-DB · 意式双锅炉咖啡机三维交互拆解展厅</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%232b2119'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23c89a56' stroke-width='2.5'/><circle cx='16' cy='16' r='3' fill='%23c89a56'/></svg>" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../../shared/three/build/three.module.js",
+        "three/addons/": "../../../shared/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="viewport" aria-label="意式咖啡机三维交互展厅画布"></div>
+
+  <!-- Minimal Top-Left Brand Header -->
+  <header class="hud-brand" aria-label="作品标识">
+    <div class="brand-eyebrow">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>BELLINI · MILANO</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-model">E61-DB</span>
+    </div>
+    <h1 class="brand-title">意式双锅炉咖啡机</h1>
+    <div class="status-pill" id="status-pill" data-mode="idle">
+      <span class="status-led" id="status-led"></span>
+      <span id="status-text">待机保温 · 93.5°C</span>
+      <span class="status-meta" id="status-meta">0.0 BAR</span>
+    </div>
+  </header>
+
+  <!-- Minimal Top-Right Controls: Material Skins + Utilities -->
+  <aside class="hud-top-right" aria-label="外观配色与视图工具">
+    <div class="skin-group" id="skin-group" role="group" aria-label="外观配色皮肤">
+      <!-- Populated by ui.js -->
+    </div>
+    <div class="util-group">
+      <button class="icon-btn" id="btn-labels" type="button" title="显示/隐藏拆解零件标注" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <line x1="12" y1="8" x2="12" y2="8.01" stroke-width="2.6" />
+          <line x1="12" y1="11.5" x2="12" y2="16" />
+        </svg>
+        <span>标注</span>
+      </button>
+      <button class="icon-btn" id="btn-reset" type="button" title="重置视角与状态 (R)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>复原</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Interactive Part Annotation Pins Layer (projected in 3D space) -->
+  <div id="pins-layer" class="pins-layer" aria-hidden="true"></div>
+
+  <!-- Optional Part Spec Inspector Card (appears when a part is selected) -->
+  <section class="part-card" id="part-card" aria-live="polite" hidden>
+    <div class="part-card-head">
+      <span class="part-index" id="part-index">01</span>
+      <button class="part-close" id="part-close" type="button" aria-label="关闭零件说明">×</button>
+    </div>
+    <h2 class="part-name" id="part-name">E61 冲煮头</h2>
+    <p class="part-subtitle" id="part-subtitle">THERMOSIPHON GROUPHEAD</p>
+    <dl class="part-specs">
+      <div>
+        <dt>材质</dt>
+        <dd id="part-material">—</dd>
+      </div>
+      <div>
+        <dt>工艺</dt>
+        <dd id="part-craft">—</dd>
+      </div>
+      <div>
+        <dt>功用</dt>
+        <dd id="part-role">—</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- Bottom Floating Control Dock -->
+  <nav class="hud-dock" aria-label="拆解、萃取与机位控制">
+    <div class="dock-section dock-explode">
+      <button class="dock-btn" id="btn-explode" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2L4 6.5v11L12 22l8-4.5v-11L12 2z" />
+          <path d="M12 12l8-4.5M12 12v10M12 12L4 7.5" />
+        </svg>
+        <span id="explode-label">一键拆解</span>
+      </button>
+      <div class="slider-wrap">
+        <input type="range" id="explode-slider" min="0" max="100" step="1" value="0" aria-label="拆解进度百分比" />
+        <span class="slider-val" id="explode-val">0%</span>
+      </div>
+    </div>
+
+    <span class="dock-divider" aria-hidden="true"></span>
+
+    <div class="dock-section dock-actions">
+      <button class="dock-btn dock-btn-primary" id="btn-brew" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 8h1a3 3 0 0 1 0 6h-1" />
+          <path d="M5 8h12v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8z" />
+          <path d="M8 3v2M12 2v3" />
+        </svg>
+        <span id="brew-label">开始萃取</span>
+      </button>
+      <button class="dock-btn" id="btn-steam" type="button" aria-pressed="false" title="开启/关闭蒸汽棒水雾">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18c0-2 2-3 2-5s-2-3-2-5 2-3 2-4" />
+          <path d="M15 18c0-2 2-3 2-5s-2-3-2-5 2-3 2-4" />
+        </svg>
+        <span>蒸汽</span>
+      </button>
+    </div>
+
+    <span class="dock-divider" aria-hidden="true"></span>
+
+    <div class="dock-section dock-cameras" id="camera-group" role="group" aria-label="预设机位切换">
+      <!-- Populated by ui.js -->
+    </div>
+  </nav>
+
+  <!-- Faint Interaction Hint -->
+  <div class="hud-hint" aria-hidden="true">拖拽旋转 · 滚轮缩放 · 点击部件或拨杆交互</div>
+
+  <!-- Loading Overlay (fades cleanly once scene mounts) -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-ring"></div>
+    <span>BELLINI E61-DB 展厅加载中</span>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>黑胶与爵士简史 · 可交互听觉博物馆</title>
+  <meta name="description" content="黑胶与爵士简史：从摇摆、比波普、冷爵士到融合爵士，一台可拖动唱臂、可换碟试听的黑胶唱机，以及 100% 实时 WebAudio 合成的四个年代。">
+  <meta name="theme-color" content="#eee3cf">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23181411'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23c49a52' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23c9432d'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23f4ead8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-zone="light" data-audio-era="swing" data-playing="false" data-muted="false">
+  <a class="skip-link" href="#crate">跳到正文</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" aria-label="黑胶与爵士简史 · 回到首页">
+      <span class="brand-mark" aria-hidden="true">33⅓</span>
+      <span class="brand-text">
+        <strong>黑胶与爵士简史</strong>
+        <small>GROOVE ARCHIVE · VOL. 01</small>
+      </span>
+    </a>
+    <nav class="era-nav" aria-label="年代章节">
+      <a href="#swing" data-nav="swing"><span class="nav-num">01</span><span class="nav-name">摇摆</span><span class="nav-yr">1920s</span></a>
+      <a href="#bebop" data-nav="bebop"><span class="nav-num">02</span><span class="nav-name">比波普</span><span class="nav-yr">1940s</span></a>
+      <a href="#cool" data-nav="cool"><span class="nav-num">03</span><span class="nav-name">冷爵士</span><span class="nav-yr">1950s</span></a>
+      <a href="#fusion" data-nav="fusion"><span class="nav-num">04</span><span class="nav-name">融合</span><span class="nav-yr">1970s</span></a>
+    </nav>
+  </header>
+
+  <aside class="page-rail" aria-label="年代年表">
+    <span class="rail-line" aria-hidden="true"><i class="rail-fill"></i></span>
+    <button class="rail-node" type="button" data-goto="swing" aria-label="跳到 1920s–30s 摇摆时代">
+      <i aria-hidden="true"></i><span class="rail-tip">1920s–30s · 摇摆</span>
+    </button>
+    <button class="rail-node" type="button" data-goto="bebop" aria-label="跳到 1940s 比波普">
+      <i aria-hidden="true"></i><span class="rail-tip">1940s · 比波普</span>
+    </button>
+    <button class="rail-node" type="button" data-goto="cool" aria-label="跳到 1950s–60s 冷爵士与硬波普">
+      <i aria-hidden="true"></i><span class="rail-tip">1950s–60s · 冷爵士</span>
+    </button>
+    <button class="rail-node" type="button" data-goto="fusion" aria-label="跳到 1970s 融合爵士">
+      <i aria-hidden="true"></i><span class="rail-tip">1970s · 融合</span>
+    </button>
+  </aside>
+
+  <main>
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top" data-zone="light">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">ISSUE 01 — 可交互听觉博物馆</p>
+          <h1 class="hero-title reveal">黑胶与<br>爵士简史<span class="title-dot" aria-hidden="true">.</span></h1>
+          <p class="hero-en reveal"><em>Vinyl &amp; Jazz</em> — A Short History in Four Grooves</p>
+          <p class="hero-lead reveal">从摇摆舞厅的铜管浪潮，到七拍融合的电钢琴夜色。把唱针放上唱片，用耳朵翻阅二十世纪最自由的声音。</p>
+          <div class="hero-actions reveal">
+            <button class="btn btn-primary js-play" id="hero-play" type="button" aria-label="落针聆听">
+              <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+              <span id="hero-play-label">落针聆听</span>
+            </button>
+            <a class="btn btn-ghost" href="#crate">翻阅四个年代 <span aria-hidden="true">↓</span></a>
+          </div>
+          <dl class="hero-stats reveal">
+            <div><dt>CHAPTERS</dt><dd>04<small>个年代</small></dd></div>
+            <div><dt>TRACKS</dt><dd>12<small>条音轨</small></dd></div>
+            <div><dt>AUDIO</dt><dd>100%<small>实时合成</small></dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-stage reveal">
+          <div class="stage-topline">
+            <span>FIG. 01 — BELT-DRIVE TURNTABLE</span>
+            <span class="stage-hint">拖动唱臂 / 点击音轨圈</span>
+          </div>
+          <div class="turntable-wrap" id="turntable-wrap"></div>
+
+          <div class="deck-console" id="deck-console">
+            <div class="console-main">
+              <div class="console-now">
+                <p class="console-kicker"><span class="status-dot" aria-hidden="true"></span><span id="console-status">STANDBY · 等待落针</span></p>
+                <p class="console-title-row"><strong id="console-title">琥珀舞池</strong><span class="console-trackid" id="console-trackid">A1</span></p>
+                <p class="console-meta" id="console-meta">1937 · B♭ 大调 · I–vi–ii–V</p>
+              </div>
+              <div class="scope-wrap">
+                <canvas id="scope" width="380" height="92" role="img" aria-label="实时音频输出波形与频谱，随当前 WebAudio 声音变化"></canvas>
+                <span class="scope-tag">OUTPUT · LIVE</span>
+              </div>
+            </div>
+            <div class="console-controls">
+              <button class="deck-play js-play" id="console-play" type="button" aria-label="落针播放" title="播放 / 暂停">
+                <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+              </button>
+              <div class="segmented" role="group" aria-label="转速切换">
+                <button type="button" data-rpm="33.333" class="is-active" aria-pressed="true" title="33⅓ RPM">33⅓</button>
+                <button type="button" data-rpm="45" aria-pressed="false" title="45 RPM · 速度与音高 +35%">45</button>
+              </div>
+              <div class="track-pills" id="track-pills" role="group" aria-label="音轨圈"></div>
+              <div class="console-audio">
+                <button class="icon-btn is-on js-noise" id="noise-toggle" type="button" aria-pressed="true" aria-label="黑胶底噪开关" title="黑胶底噪：开">
+                  <svg class="icon icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7"/><circle cx="12" cy="12" r="1.5"/></svg>
+                </button>
+                <button class="icon-btn js-mute" id="mute-toggle" type="button" aria-pressed="false" aria-label="静音" title="静音">
+                  <svg class="icon icon-vol-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  <svg class="icon icon-vol-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </button>
+                <label class="volume"><span class="sr-only">主音量</span><input id="volume" type="range" min="0" max="100" step="1" value="72" aria-label="主音量"></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CRATE ============================== -->
+    <section class="crate" id="crate" data-zone="light">
+      <div class="container">
+        <div class="crate-head">
+          <div class="reveal">
+            <p class="eyebrow">THE CRATE · 唱片架</p>
+            <h2>四张唱片，<br>四段城市的夜。</h2>
+          </div>
+          <div class="crate-intro reveal">
+            <p>1960 年代的地下室唱片店里，乐迷用食指一张张翻过封套，凭封面判断一张唱片是否值得带回家。这里为你留了四张：它们分别属于四个年代，也分别对应唱机上的四圈沟槽。</p>
+            <p class="mono-note"><span class="dot" aria-hidden="true"></span>点击任意封套 → 换碟并落针试听</p>
+          </div>
+        </div>
+
+        <div class="crate-axis reveal" aria-hidden="true">
+          <div class="axis-track"><span class="axis-fill"></span></div>
+          <div class="axis-nodes">
+            <div class="axis-node"><span class="axis-year">1920s–30s</span><i class="axis-dot"></i></div>
+            <div class="axis-node"><span class="axis-year">1940s</span><i class="axis-dot"></i></div>
+            <div class="axis-node"><span class="axis-year">1950s–60s</span><i class="axis-dot"></i></div>
+            <div class="axis-node"><span class="axis-year">1970s</span><i class="axis-dot"></i></div>
+          </div>
+        </div>
+
+        <div class="crate-grid" id="crate-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============================== 四个年代章节（由 main.js 根据 eras.js 渲染） ============================== -->
+    <div id="chapters"></div>
+
+    <!-- ============================== FINALE ============================== -->
+    <section class="finale" id="colophon" data-zone="dark">
+      <div class="container">
+        <div class="finale-grid">
+          <div class="finale-copy reveal">
+            <p class="eyebrow">COLOPHON · 唱片封底</p>
+            <h2>把唱针，<br>留在沟槽里。</h2>
+          </div>
+          <div class="finale-side reveal">
+            <p class="finale-lead">四种节奏，一部浓缩的二十世纪听觉史。没有采样，没有预录：你听到的每一拍，都在这台浏览器里刚刚发生。</p>
+            <div class="finale-actions">
+              <button class="btn btn-brass js-play" id="finale-play" type="button" aria-label="落针聆听">
+                <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+                <span id="finale-play-label">落针聆听</span>
+              </button>
+              <a class="btn btn-ghost-light" href="#top">回到顶端 ↑</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="colophon-grid reveal">
+          <div>
+            <span>声音 / SOUND</span>
+            <strong>WebAudio 实时合成</strong>
+            <p>振荡器、滤波、噪声缓冲与程序化卷积混响；0 个音频文件。</p>
+          </div>
+          <div>
+            <span>视觉 / VISION</span>
+            <strong>SVG + Canvas</strong>
+            <p>唱机、封套、标签与实时示波器全部程序化绘制；0 张外链图片。</p>
+          </div>
+          <div>
+            <span>字体 / TYPE</span>
+            <strong>Georgia · Consolas</strong>
+            <p>只使用系统字体栈与内联 SVG 纸纹颗粒；0 个外部依赖。</p>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <div class="footer-brand"><span class="brand-mark" aria-hidden="true">33⅓</span><span>黑胶与爵士简史 · 可交互听觉博物馆</span></div>
+          <p class="footer-keys">快捷键：<kbd>Space</kbd> 播放 / 暂停 · <kbd>1</kbd>–<kbd>4</kbd> 切换年代 · <kbd>M</kbd> 静音</p>
+          <p class="footer-copy">© 2026 GROOVE ARCHIVE · VOL. 01</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== MINI PLAYER ============================== -->
+  <aside class="mini-player" id="mini-player" aria-label="迷你播放器" aria-hidden="true" inert>
+    <div class="mini-disc" id="mini-disc" aria-hidden="true"></div>
+    <div class="mini-info">
+      <span class="mini-kicker" id="mini-kicker">01 摇摆时代 · A1</span>
+      <strong class="mini-title" id="mini-title">琥珀舞池</strong>
+    </div>
+    <span class="mini-rpm" id="mini-rpm">33⅓ RPM</span>
+    <div class="mini-controls">
+      <button class="mini-btn" id="mini-prev" type="button" aria-label="上一轨" title="上一轨">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg>
+      </button>
+      <button class="mini-btn mini-play js-play" id="mini-play" type="button" aria-label="播放" title="播放 / 暂停">
+        <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <button class="mini-btn" id="mini-next" type="button" aria-label="下一轨" title="下一轨">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg>
+      </button>
+      <span class="mini-divider" aria-hidden="true"></span>
+      <button class="mini-btn" id="mini-era" type="button" aria-label="下一年代" title="下一年代">
+        <svg class="icon icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="mini-btn js-mute" id="mini-mute" type="button" aria-label="静音" title="静音">
+        <svg class="icon icon-vol-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="icon icon-vol-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============================== DOSSIER DIALOG ============================== -->
+  <dialog class="dossier-dialog" id="dossier-dialog" aria-labelledby="dossier-name">
+    <div class="dossier-inner">
+      <div class="dossier-top">
+        <span class="dossier-kind" id="dossier-kind">人物档案</span>
+        <button class="dossier-close" id="dossier-close" type="button" aria-label="关闭档案">
+          <svg class="icon icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <p class="dossier-era" id="dossier-era"></p>
+      <h2 class="dossier-name" id="dossier-name"></h2>
+      <p class="dossier-role" id="dossier-role"></p>
+      <p class="dossier-body" id="dossier-body"></p>
+      <div class="dossier-cue"><span>听点 / LISTEN</span><p id="dossier-cue"></p></div>
+      <div class="dossier-foot">
+        <span>GROOVE ARCHIVE · DOSSIER</span>
+        <button class="dossier-done" id="dossier-done" type="button">继续翻阅</button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">本页需要启用 JavaScript 才能播放声音与展示交互内容。</p></noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

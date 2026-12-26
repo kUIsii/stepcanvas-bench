@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>墨刃 · 一击决胜</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='6' fill='%23b83227'/%3E%3Crect x='9' y='9' width='46' height='46' rx='3' fill='none' stroke='%23f7efe2' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='34' font-weight='bold' text-anchor='middle' fill='%23f7efe2'%3E%E5%88%83%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas" aria-label="墨刃 · 一击决胜 战场画布"></canvas>
+
+    <!-- 右上角静音小印 -->
+    <button id="muteBtn" class="seal-btn" type="button" title="切换音效 (M)" aria-label="切换音效">
+      <span class="seal-char">音</span>
+    </button>
+
+    <!-- 标题页浮层（不遮挡中央对峙剪影） -->
+    <section id="titleOverlay" class="overlay title-overlay" aria-label="游戏标题">
+      <div class="title-lockup">
+        <div class="title-word-row">
+          <h1 class="brush-title">墨刃</h1>
+          <div class="title-side-col">
+            <span class="vermilion-seal title-seal">决</span>
+            <span class="vertical-sub">一击决胜</span>
+          </div>
+        </div>
+        <p class="title-epigraph">风过竹庭 · 凝神待隙 · 刃落无回</p>
+        <div class="title-actions">
+          <button id="startBtn" class="ink-btn primary" type="button">
+            <span class="btn-seal">战</span>
+            <span>开始对决</span>
+          </button>
+        </div>
+      </div>
+      <div class="bottom-hint title-hint">
+        <span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> 移动</span>
+        <i class="dot"></i>
+        <span><kbd>J</kbd> / 左键 轻斩</span>
+        <i class="dot"></i>
+        <span><kbd>K</kbd> / 右键 重斩 · 蓄势居合</span>
+        <i class="dot"></i>
+        <span><kbd>L</kbd> / <kbd>Space</kbd> 弹反 · 防御</span>
+        <i class="dot"></i>
+        <span><kbd>Shift</kbd> 瞬步</span>
+      </div>
+    </section>
+
+    <!-- 对战 HUD -->
+    <header id="hud" class="hud hidden" aria-hidden="true">
+      <div class="hud-side hud-player">
+        <div class="fighter-meta">
+          <span class="name-seal player-seal">侠</span>
+          <span class="fighter-name">无名刀客</span>
+          <div id="playerHp" class="life-pips" aria-label="气血"></div>
+        </div>
+        <div class="posture-track player-track">
+          <div id="playerPosture" class="posture-fill"></div>
+          <div class="track-cap"></div>
+        </div>
+        <div class="stamina-track">
+          <div id="playerStamina" class="stamina-fill"></div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="stageBadge" class="stage-badge">
+          <span id="stageNum" class="stage-num">壹</span>
+          <span id="stageName" class="stage-name">竹影浪人</span>
+        </div>
+        <div id="mindEyeTag" class="mind-eye-tag hidden">
+          <span id="comboText" class="combo-text"></span>
+          <span id="rankText" class="rank-text"></span>
+        </div>
+      </div>
+
+      <div class="hud-side hud-boss">
+        <div class="fighter-meta boss-meta">
+          <div id="bossHp" class="life-pips boss-hp-note"></div>
+          <span id="bossName" class="fighter-name">竹影 · 浪人</span>
+          <span id="bossSeal" class="name-seal boss-seal">浪</span>
+        </div>
+        <div class="posture-track boss-track">
+          <div id="bossPosture" class="posture-fill boss-fill"></div>
+          <div class="track-cap"></div>
+        </div>
+        <div class="boss-vital-track">
+          <div id="bossVital" class="boss-vital-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 对战底部极淡键位提示 -->
+    <div id="combatHint" class="bottom-hint combat-hint hidden">
+      <span><kbd>A</kbd><kbd>D</kbd> 移</span>
+      <i class="dot"></i>
+      <span><kbd>J</kbd> 轻斩</span>
+      <i class="dot"></i>
+      <span><kbd>K</kbd> 重斩/蓄力居合</span>
+      <i class="dot"></i>
+      <span><kbd>Space</kbd>/<kbd>L</kbd> 弹反</span>
+      <i class="dot"></i>
+      <span><kbd>Shift</kbd> 瞬步</span>
+      <i class="dot"></i>
+      <span>破防 <kbd>J</kbd>/<kbd>K</kbd> 斩杀</span>
+    </div>
+
+    <!-- 关数开场对峙印章 -->
+    <div id="introBanner" class="intro-banner hidden" aria-hidden="true">
+      <div class="intro-inner">
+        <span id="introNumSeal" class="vermilion-seal intro-seal">壹</span>
+        <div class="intro-text-group">
+          <h2 id="introTitle" class="intro-title">竹影 · 浪人</h2>
+          <p id="introSub" class="intro-sub">孤刃直来，凝神待隙</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 胜出单关转场印章 -->
+    <div id="stageClearBanner" class="intro-banner clear-banner hidden" aria-hidden="true">
+      <div class="intro-inner">
+        <span class="vermilion-seal intro-seal">斩</span>
+        <div class="intro-text-group">
+          <h2 id="clearTitle" class="intro-title">一击决胜</h2>
+          <p id="clearSub" class="intro-sub">浪人已败</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 败北浮层 -->
+    <section id="defeatOverlay" class="overlay end-overlay hidden" aria-label="败北">
+      <div class="scroll-card defeat-card">
+        <span class="vermilion-seal large-seal">败</span>
+        <h2 id="defeatHeading" class="scroll-heading">刃折竹庭</h2>
+        <p id="defeatDesc" class="scroll-sub">败于 壹 · 竹影浪人</p>
+        <div class="stat-row">
+          <div class="stat-item"><span class="stat-label">弹反</span><span id="defeatParry" class="stat-val">0</span></div>
+          <div class="stat-item"><span class="stat-label">连击</span><span id="defeatCombo" class="stat-val">0</span></div>
+          <div class="stat-item"><span class="stat-label">耗时</span><span id="defeatTime" class="stat-val">0.0s</span></div>
+        </div>
+        <div class="end-actions">
+          <button id="retryStageBtn" class="ink-btn primary" type="button">
+            <span class="btn-seal">再</span>
+            <span>重战此关 [R]</span>
+          </button>
+          <button id="defeatMenuBtn" class="ink-btn subtle" type="button">返回标题</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三关通关卷轴 -->
+    <section id="victoryOverlay" class="overlay end-overlay hidden" aria-label="通关结算">
+      <div class="scroll-card victory-scroll">
+        <div class="scroll-rod left-rod"></div>
+        <div class="scroll-body">
+          <div class="scroll-header">
+            <div class="scroll-title-block">
+              <span class="scroll-kicker">三关尽破 · 墨刃留名</span>
+              <h2 class="scroll-heading victory-title">通关卷轴</h2>
+            </div>
+            <div class="scroll-seals">
+              <span id="noHitSeal" class="vermilion-seal badge-seal">无伤</span>
+              <span id="rankSeal" class="ink-stamp-seal">宗师</span>
+            </div>
+          </div>
+
+          <div class="ink-divider"></div>
+
+          <div class="victory-stats">
+            <div class="vstat">
+              <span class="vstat-label">总耗时</span>
+              <span id="vicTime" class="vstat-val">00:00</span>
+            </div>
+            <div class="vstat">
+              <span class="vstat-label">精准弹反</span>
+              <span id="vicParries" class="vstat-val">0</span>
+            </div>
+            <div class="vstat">
+              <span class="vstat-label">最大连击</span>
+              <span id="vicCombo" class="vstat-val">0</span>
+            </div>
+            <div class="vstat">
+              <span class="vstat-label">受创次数</span>
+              <span id="vicHits" class="vstat-val">0</span>
+            </div>
+          </div>
+
+          <div class="ink-divider"></div>
+
+          <p id="vicComment" class="scroll-comment">一念凝锋，竹影皆断。</p>
+
+          <div class="end-actions">
+            <button id="playAgainBtn" class="ink-btn primary" type="button">
+              <span class="btn-seal">战</span>
+              <span>再战一轮</span>
+            </button>
+            <button id="vicMenuBtn" class="ink-btn subtle" type="button">返回标题</button>
+          </div>
+        </div>
+        <div class="scroll-rod right-rod"></div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
