@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>step-canvas-internal · 问题复现与关键指标</title>
+<style>
+  :root {
+    --bg: #f3ede2;
+    --paper: #fbf8f2;
+    --ink: #1e1b17;
+    --muted: #6e6559;
+    --line: #dcd2c3;
+    --accent: #b83227;
+    --good: #2d5f47;
+    --good-bg: #eef5f1;
+    --warn-bg: #f9efec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Georgia", "Noto Serif SC", "Songti SC", "STSong", serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+  a.back { display: inline-block; margin-bottom: 20px; color: var(--accent); text-decoration: none; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 32px; }
+  .eyebrow { font-family: ui-monospace, Consolas, monospace; font-size: 12px; letter-spacing: .12em; color: var(--accent); text-transform: uppercase; }
+  h1 { font-size: clamp(26px, 3.6vw, 38px); margin: 8px 0 10px; line-height: 1.25; }
+  .lead { color: var(--muted); max-width: 760px; margin: 0; font-size: 15.5px; }
+  h2 { font-size: 22px; margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; background: #ebe3d5; padding: 1px 6px; border-radius: 4px; }
+  .tbl-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; margin: 14px 0 24px; }
+  table { width: 100%; border-collapse: collapse; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; }
+  th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  th { background: #ede6d9; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .case {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px;
+  }
+  .case-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .tag {
+    font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; padding: 2px 8px;
+    border-radius: 999px; background: var(--warn-bg); color: var(--accent); border: 1px solid #e2b8b3;
+  }
+  .tag.good { background: var(--good-bg); color: var(--good); border-color: #b5d1c1; }
+  .case h3 { margin: 0; font-size: 18px; }
+  .case p, .case li { font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; color: #363029; margin: 6px 0; }
+  .case ul { margin: 8px 0; padding-left: 20px; }
+  .imgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+  figure { margin: 0; background: #f4efe6; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 8px 10px; font-size: 12px; color: var(--muted); font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
+  .cmp { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+  .cmp h4 { margin: 0 0 8px; font-size: 14px; }
+  .cmp .links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 6px 10px; border-radius: 6px; font-size: 12px; text-decoration: none;
+    border: 1px solid var(--ink); color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .btn.step { border-color: var(--accent); color: var(--accent); }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn.step:hover { background: var(--accent); color: #fff; }
+  .note { font-size: 12.5px; color: var(--muted); font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 返回作品对比展厅</a>
+  <header>
+    <div class="eyebrow">step-canvas-internal · Evaluation Repro Sheet</div>
+    <h1>问题复现卡与四题关键指标</h1>
+    <p class="lead">替代冗长的逐轮工具流水日志，本页只保留对排查和迭代最有用的高信噪比证据：<strong>可复现问题卡片</strong>、<strong>四题核心性能与消耗汇总</strong>、<strong>同题对照直达</strong>，以及<strong>值得保留的工程亮点</strong>。</p>
+  </header>
+
+  <h2>一、四题核心指标汇总（<code>step-canvas-internal</code> · <code>max</code>）</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>题目</th>
+          <th class="num">耗时</th>
+          <th class="num">调用轮次</th>
+          <th class="num">工具/轮</th>
+          <th class="num">新输入</th>
+          <th class="num">缓存命中</th>
+          <th class="num">输出</th>
+          <th class="num">思考占比</th>
+          <th class="num">TTFT 中位/P95</th>
+          <th class="num">流式 tok/s</th>
+          <th class="num">报错</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>① 墨刃（含续跑）</td><td class="num">38.3 min</td><td class="num">43</td><td class="num">2.25</td>
+          <td class="num">202.1K</td><td class="num">92.6%</td><td class="num">52.2K</td><td class="num">32.9%</td>
+          <td class="num">3.56s / 7.28s</td><td class="num">175.5</td><td class="num">3（503）</td>
+        </tr>
+        <tr>
+          <td>② 咖啡机</td><td class="num">32.9 min</td><td class="num">137</td><td class="num">1.09</td>
+          <td class="num">346.1K</td><td class="num">97.2%</td><td class="num">54.5K</td><td class="num">37.8%</td>
+          <td class="num">3.34s / 7.11s</td><td class="num">166.6</td><td class="num">0</td>
+        </tr>
+        <tr>
+          <td>③ 黑胶爵士</td><td class="num">10.7 min</td><td class="num">35</td><td class="num">2.09</td>
+          <td class="num">154.6K</td><td class="num">93.7%</td><td class="num">44.5K</td><td class="num">34.8%</td>
+          <td class="num">3.73s / 6.06s</td><td class="num">182.5</td><td class="num">0</td>
+        </tr>
+        <tr>
+          <td>④ 水滴短片</td><td class="num">11.0 min</td><td class="num">47</td><td class="num">1.57</td>
+          <td class="num">159.2K</td><td class="num">94.7%</td><td class="num">36.9K</td><td class="num">34.0%</td>
+          <td class="num">2.81s / 6.45s</td><td class="num">190.8</td><td class="num">1</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">四题合计：262 次助理调用 · 实扣 <strong>26.01 CNY</strong>（约 6.50 CNY/题）· 运行时 4 份作品全零控制台报错、零页面报错、零外链 CDN。</p>
+
+  <h2>二、可复现问题卡片</h2>
+  <div class="cards">
+
+    <section class="case">
+      <div class="case-head">
+        <h3>Case 1 · 多图长对话连续触发 503</h3>
+        <span class="tag">稳定性 · 可复现</span>
+      </div>
+      <ul>
+        <li><strong>发生时间</strong>：2026-12-25 21:01:45 → 21:26:41（第一题《墨刃》收尾前）</li>
+        <li><strong>触发条件</strong>：同一会话累计读入约 15 张约 700 KB 的无头浏览器自检 PNG 截图后，上下文总体积偏大。</li>
+        <li><strong>实际现象</strong>：连续 3 次返回 <code>503 Service temporarily unavailable</code>；同期探测 <code>/v1/models</code> 始终 <code>200 OK</code>。</li>
+        <li><strong>恢复方式</strong>：改用 <code>freshContext</code> 清空历史图片重开会话后，<strong>1.1 分钟</strong>即顺利收尾。</li>
+        <li><strong>Trace IDs</strong>：<code>58ab62dd626a162252ff2bcd464614aa</code> · <code>cfe8f7338af638941ad57c8a41ba100f</code> · <code>a761e8128e5c37d239b62635d8d34935</code></li>
+      </ul>
+    </section>
+
+    <section class="case">
+      <div class="case-head">
+        <h3>Case 2 · 标题承诺与 3D 实物结构不一致</h3>
+        <span class="tag">3D 结构常识</span>
+      </div>
+      <p><strong>现象</strong>：《咖啡机》界面与标题明确写着 <code>E61 Dual Boiler</code>（双锅炉），但拉满拆解滑块（100%）后，机身内部仅建模了<strong>一只黄铜锅炉</strong>，同时杯口与手柄周边出现局部穿插。右侧 <code>OFFICINA</code> 参数面板本身排版很克制干净，适合作为正反对照。</p>
+      <div class="imgs">
+        <figure>
+          <img src="./img/espresso-exploded.png" alt="咖啡机拆解态：标题双锅炉但内部单锅炉">
+          <figcaption>② 咖啡机拆解 100%：右侧面板干净，但内部仅见单只铜锅炉。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case">
+      <div class="case-head">
+        <h3>Case 3 · 视觉自检漏网（叠压 / 错字 / 截断）</h3>
+        <span class="tag">视觉 QA 闭环</span>
+      </div>
+      <p>模型确实执行了截图和返工，但几处肉眼一眼就能发现的问题仍漏到了终版：</p>
+      <ul>
+        <li><strong>《墨刃》</strong>：右上角朱砂印「刃」直接盖住静音按钮「声」，两侧枯枝呈生硬的 <code>X</code> 叉状。</li>
+        <li><strong>《黑胶》</strong>：导语错字「听话」（应为聆听）；切至第二章时吸顶栏整体下移；中段底部迷你播放条压住人物卡片与封套底部。</li>
+        <li><strong>《水滴》</strong>：落版标语「一滴之中，见山海。」在 16:9 与 9:16 两个画幅下均被截断成「一滴之中，见山氵」。</li>
+      </ul>
+      <div class="imgs">
+        <figure>
+          <img src="./img/inkblade-duel.png" alt="墨刃开战：印章盖住静音按钮，枯枝呈叉状">
+          <figcaption>① 墨刃：右上印章压住「声」按钮，右侧树枝呈两个叉。</figcaption>
+        </figure>
+        <figure>
+          <img src="./img/vinyl-mid.png" alt="黑胶中段：迷你播放条压住卡片与封套">
+          <figcaption>③ 黑胶中段：底部迷你播放条压住了人物卡片与封套底部。</figcaption>
+        </figure>
+        <figure>
+          <img src="./img/waterdrop-end.png" alt="水滴落版：标语截断成见山氵">
+          <figcaption>④ 水滴 16:9 落版：尾字「海」被截成「氵」。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case">
+      <div class="case-head">
+        <h3>Case 4 · 同题在线对照（一眼看差距）</h3>
+        <span class="tag">对照直达</span>
+      </div>
+      <p>左边打开 <code>step-canvas-internal</code> 作品，右边打开同题最高分作品，便于直接对照审美、结构与交互细节：</p>
+      <div class="cmp-grid">
+        <div class="cmp">
+          <h4>① 墨刃（Game）</h4>
+          <div class="links">
+            <a class="btn step" href="../demos/01-inkblade/step-canvas-internal/" target="_blank">Step (47)</a>
+            <a class="btn" href="../demos/01-inkblade/kimi-k3-2-flash/" target="_blank">#1 kimi-k3.2 (92)</a>
+          </div>
+        </div>
+        <div class="cmp">
+          <h4>② 咖啡机（3D）</h4>
+          <div class="links">
+            <a class="btn step" href="../demos/02-espresso/step-canvas-internal/" target="_blank">Step (38)</a>
+            <a class="btn" href="../demos/02-espresso/gemini-helium/" target="_blank">#1 helium (85)</a>
+          </div>
+        </div>
+        <div class="cmp">
+          <h4>③ 黑胶爵士（Web）</h4>
+          <div class="links">
+            <a class="btn step" href="../demos/03-vinyl-jazz/step-canvas-internal/" target="_blank">Step (76 · #2!)</a>
+            <a class="btn" href="../demos/03-vinyl-jazz/deepseek-v4-1-flash-1214/" target="_blank">#1 ds1214 (85)</a>
+          </div>
+        </div>
+        <div class="cmp">
+          <h4>④ 水滴短片（Video）</h4>
+          <div class="links">
+            <a class="btn step" href="../demos/04-waterdrop-video/step-canvas-internal/" target="_blank">Step (37)</a>
+            <a class="btn" href="../demos/04-waterdrop-video/deepseek-v4-1-flash-1214/" target="_blank">#1 ds1214 (83)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <h2>三、值得保留的强项证据</h2>
+  <section class="case">
+    <div class="case-head">
+      <h3>Web 编辑排版 · 轻量化性能 · 确定性工程意识</h3>
+      <span class="tag good">亮点 · 建议保留</span>
+    </div>
+    <ul>
+      <li><strong>编辑排版与移动端完整度</strong>：《黑胶与爵士简史》拿到全场第 2 名（76 分），暖纸底色与衬线比例耐看，<strong>390×844 移动首屏是 5 家里排得最完整的</strong>。</li>
+      <li><strong>主动性能优化</strong>：《黑胶》桌面端 <strong>109.1 FPS</strong>，《水滴》<strong>165.8 FPS</strong>；《咖啡机》里主动做实例化与静态合批，把 draw calls 从 <strong>384 降到 159</strong>。</li>
+      <li><strong>工程确定性</strong>：《水滴短片》里自己写了跨场景随机跳转的 <strong>SHA-256 确定性校验</strong>；4 份作品全部零控制台报错、零页面报错、零外链。</li>
+      <li><strong>上下文克制与低 P95 延迟</strong>：TTFT P95 仅 6.96s，平均上下文 79K（峰值 138K），不会失控滚成几百 K 会话。</li>
+    </ul>
+    <div class="imgs">
+      <figure>
+        <img src="./img/vinyl-hero.png" alt="黑胶爵士桌面首屏">
+        <figcaption>③ 黑胶桌面首屏（76 分，#2）：纸感、留白与唱机比例克制耐看。</figcaption>
+      </figure>
+      <figure>
+        <img src="./img/vinyl-mobile.png" alt="黑胶爵士移动首屏">
+        <figcaption>③ 黑胶 390×844 移动首屏：五家里排版最完整。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer>
+    原始四题任务书位于 <a href="./briefs/01-inkblade.md"><code>docs/briefs/</code></a>，可直接用于内部复测。
+  </footer>
+</div>
+</body>
+</html>
